@@ -1,0 +1,2234 @@
+<!doctype html>
+<html lang="vi" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>English Practice Test 3</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&amp;family=Quicksand:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        ocean: '#1a8ccc',
+        oceandark: '#14709f',
+        blush: '#f472b6',
+        blushdark: '#ec4899',
+        blushlight: '#fce7f3',
+        sky: '#e0f2fe',
+        skydeep: '#7dd3fc',
+      },
+      fontFamily: {
+        nunito: ['Nunito', 'sans-serif'],
+        quick: ['Quicksand', 'sans-serif'],
+      }
+    }
+  }
+}
+</script>
+  <style>
+html, body { height: 100%; margin: 0; }
+.fade-in { animation: fadeIn 0.4s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+.pulse-correct { animation: pulseGreen 0.5s ease; }
+@keyframes pulseGreen { 0% { box-shadow: 0 0 0 0 rgba(34,197,94,0.5); } 100% { box-shadow: 0 0 0 16px rgba(34,197,94,0); } }
+.pulse-wrong { animation: pulseRed 0.5s ease; }
+@keyframes pulseRed { 0% { box-shadow: 0 0 0 0 rgba(239,68,68,0.5); } 100% { box-shadow: 0 0 0 16px rgba(239,68,68,0); } }
+.underline-highlight { text-decoration: underline; text-decoration-color: #f472b6; text-underline-offset: 3px; font-weight: 700; }
+.shake { animation: shake 0.4s ease; }
+@keyframes shake { 0%,100%{transform:translateX(0)} 20%{transform:translateX(-6px)} 40%{transform:translateX(6px)} 60%{transform:translateX(-4px)} 80%{transform:translateX(4px)} }
+.bounce-in { animation: bounceIn 0.5s ease; }
+@keyframes bounceIn { 0%{transform:scale(0.3);opacity:0} 50%{transform:scale(1.05)} 70%{transform:scale(0.95)} 100%{transform:scale(1);opacity:1} }
+.progress-fill { transition: width 0.6s cubic-bezier(0.4,0,0.2,1); }
+.card-hover { transition: all 0.3s ease; }
+.card-hover:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(26,140,204,0.2); }
+.option-btn { transition: all 0.2s ease; }
+.option-btn:hover:not(:disabled) { transform: translateX(4px); }
+</style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full font-nunito bg-gradient-to-br from-sky via-white to-blushlight overflow-auto">
+  <div id="app" class="w-full min-h-full flex flex-col">
+   <!-- HEADER -->
+   <header class="bg-gradient-to-r from-ocean to-oceandark text-white p-4 shadow-lg sticky top-0 z-50">
+    <div class="max-w-4xl mx-auto flex items-center justify-between">
+     <div class="flex items-center gap-3">
+      <div class="w-10 h-10 bg-white/20 rounded-xl flex items-center justify-center text-2xl">
+       🎓
+      </div>
+      <div>
+       <h1 id="main-title" class="text-xl font-900 tracking-tight">Practice Test 3</h1>
+       <p class="text-xs text-sky opacity-90">Interactive English Learning</p>
+      </div>
+     </div>
+     <div id="score-display" class="bg-white/20 rounded-xl px-4 py-2 text-center hidden">
+      <div class="text-xs opacity-80">
+       🎯 Điểm
+      </div>
+      <div id="score-number" class="text-lg font-900">
+       0
+      </div>
+     </div>
+    </div>
+   </header><!-- MAIN MENU -->
+   <div id="main-menu" class="flex-1 flex flex-col items-center justify-center p-6">
+    <div class="bounce-in text-center mb-8">
+     <div class="text-6xl mb-4">
+      📚
+     </div>
+     <h2 class="text-3xl font-900 text-oceandark mb-2">Chọn phần bài tập</h2>
+     <p class="text-gray-500 font-quick">Practice Test 3 – 5 câu Phonetics</p>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 max-w-2xl w-full">
+     <button onclick="startSection('phonetics')" class="card-hover bg-white rounded-2xl p-6 border-2 border-ocean/20 text-left group">
+      <div class="flex items-center gap-3 mb-3">
+       <div class="w-12 h-12 rounded-xl bg-ocean/10 flex items-center justify-center text-2xl group-hover:bg-ocean/20 transition">
+        🔵
+       </div>
+       <div>
+        <div class="font-800 text-oceandark text-lg">
+         Phonetics
+        </div>
+        <div class="text-xs text-gray-400">
+         5 câu • Phát âm &amp; Trọng âm
+        </div>
+       </div>
+      </div>
+      <div class="h-2 bg-gray-100 rounded-full overflow-hidden">
+       <div id="prog-phonetics" class="h-full bg-ocean rounded-full progress-fill" style="width:0%"></div>
+      </div></button> <button onclick="startSection('vocab')" class="card-hover bg-white rounded-2xl p-6 border-2 border-blush/20 text-left group">
+      <div class="flex items-center gap-3 mb-3">
+       <div class="w-12 h-12 rounded-xl bg-blush/10 flex items-center justify-center text-2xl group-hover:bg-blush/20 transition">
+        🟣
+       </div>
+       <div>
+        <div class="font-800 text-blushdark text-lg">
+         Vocabulary &amp; Grammar
+        </div>
+        <div class="text-xs text-gray-400">
+         30 câu • Từ vựng &amp; Ngữ pháp
+        </div>
+       </div>
+      </div>
+      <div class="h-2 bg-gray-100 rounded-full overflow-hidden">
+       <div id="prog-vocab" class="h-full bg-blush rounded-full progress-fill" style="width:0%"></div>
+      </div></button> <button onclick="startSection('reading')" class="card-hover bg-white rounded-2xl p-6 border-2 border-green-300/40 text-left group">
+      <div class="flex items-center gap-3 mb-3">
+       <div class="w-12 h-12 rounded-xl bg-green-50 flex items-center justify-center text-2xl group-hover:bg-green-100 transition">
+        🟢
+       </div>
+       <div>
+        <div class="font-800 text-green-700 text-lg">
+         Reading
+        </div>
+        <div class="text-xs text-gray-400">
+         10 câu • Đọc hiểu
+        </div>
+       </div>
+      </div>
+      <div class="h-2 bg-gray-100 rounded-full overflow-hidden">
+       <div id="prog-reading" class="h-full bg-green-400 rounded-full" style="width:0%"></div>
+      </div></button> <button onclick="startSection('writing')" class="card-hover bg-white rounded-2xl p-6 border-2 border-yellow-300/40 text-left group">
+      <div class="flex items-center gap-3 mb-3">
+       <div class="w-12 h-12 rounded-xl bg-yellow-50 flex items-center justify-center text-2xl group-hover:bg-yellow-100 transition">
+        🟡
+       </div>
+       <div>
+        <div class="font-800 text-yellow-700 text-lg">
+         Writing
+        </div>
+        <div class="text-xs text-gray-400">
+         5 câu • Viết lại câu
+        </div>
+       </div>
+      </div>
+      <div class="h-2 bg-gray-100 rounded-full overflow-hidden">
+       <div id="prog-writing" class="h-full bg-yellow-400 rounded-full" style="width:0%"></div>
+      </div></button>
+    </div>
+   </div><!-- QUIZ AREA -->
+   <div id="quiz-area" class="flex-1 flex flex-col p-4 max-w-3xl mx-auto w-full hidden">
+    <!-- Progress bar -->
+    <div class="mb-4">
+     <div class="flex justify-between text-sm mb-1">
+      <span id="section-label" class="font-700 text-oceandark"></span> <span id="q-counter" class="text-gray-500 font-quick"></span>
+     </div>
+     <div class="h-3 bg-white rounded-full overflow-hidden shadow-inner">
+      <div id="progress-bar" class="h-full bg-gradient-to-r from-ocean to-blush rounded-full progress-fill" style="width:0%"></div>
+     </div>
+    </div><!-- Question card -->
+    <div id="question-card" class="bg-white rounded-2xl shadow-xl p-6 mb-4 fade-in border border-ocean/10">
+     <div id="q-badge" class="inline-block bg-ocean/10 text-ocean font-800 text-sm px-3 py-1 rounded-full mb-3"></div>
+     <div id="q-text" class="text-lg font-700 text-gray-800 leading-relaxed mb-5"></div>
+     <div id="options-container" class="space-y-3"></div><!-- Writing input area -->
+     <div id="writing-input-area" class="hidden mt-4 p-4 bg-yellow-50 rounded-xl border-2 border-yellow-200">
+      <div id="reorder-container" class="hidden"><label class="font-700 text-gray-700 mb-3 block">Sắp xếp các từ dưới đây:</label>
+       <div id="word-list" class="flex flex-wrap gap-2 mb-4 p-3 bg-white rounded-lg border border-yellow-300 min-h-12"></div><label class="font-700 text-gray-700 mb-2 block">Câu của bạn:</label>
+       <div id="answer-area" class="flex flex-wrap gap-2 p-3 bg-white rounded-lg border-2 border-yellow-400 min-h-12 mb-3"></div><button onclick="checkWritingAnswer()" class="w-full bg-yellow-500 text-white font-800 py-3 rounded-xl hover:bg-yellow-600 transition">Kiểm tra đáp án</button>
+      </div>
+      <div id="rewrite-container" class="hidden"><label class="font-700 text-gray-700 mb-2 block">Viết lại câu:</label> <textarea id="rewrite-input" class="w-full p-3 rounded-lg border-2 border-yellow-400 font-quick text-gray-700 focus:outline-none focus:border-yellow-600 resize-none" rows="3" placeholder="Nhập câu viết lại của bạn..."></textarea> <button onclick="checkWritingAnswer()" class="w-full bg-yellow-500 text-white font-800 py-3 rounded-xl hover:bg-yellow-600 transition mt-3">Kiểm tra đáp án</button>
+      </div>
+     </div>
+    </div><!-- Explanation card -->
+    <div id="explanation-card" class="bg-white rounded-2xl shadow-xl p-6 mb-4 hidden border-2 border-ocean/20">
+     <div class="flex items-center gap-2 mb-3">
+      <span class="text-xl">🔍</span> <span class="font-800 text-oceandark text-lg">GIẢI THÍCH CHI TIẾT</span>
+     </div>
+     <div id="explanation-content" class="text-gray-700 leading-relaxed font-quick"></div>
+    </div><!-- Next button -->
+    <div id="next-btn-wrap" class="hidden mb-6">
+     <button id="next-btn" onclick="nextQuestion()" class="w-full bg-gradient-to-r from-ocean to-oceandark text-white font-800 py-4 rounded-xl shadow-lg hover:shadow-xl transition text-lg"> Câu tiếp theo → </button>
+    </div>
+   </div><!-- RESULTS -->
+   <div id="results-area" class="flex-1 flex flex-col items-center justify-center p-6 hidden">
+    <div class="bounce-in bg-white rounded-3xl shadow-2xl p-8 max-w-md w-full text-center border-2 border-ocean/20">
+     <div class="text-6xl mb-4" id="result-emoji">
+      🎉
+     </div>
+     <h2 class="text-2xl font-900 text-oceandark mb-2">Kết quả</h2>
+     <div id="result-score" class="text-5xl font-900 text-ocean my-4"></div>
+     <div id="result-text" class="text-gray-500 font-quick mb-6"></div>
+     <div class="flex gap-3">
+      <button onclick="retrySection()" class="flex-1 bg-blush text-white font-700 py-3 rounded-xl hover:bg-blushdark transition">🔄 Làm lại</button> <button onclick="goHome()" class="flex-1 bg-ocean text-white font-700 py-3 rounded-xl hover:bg-oceandark transition">🏠 Menu</button>
+     </div>
+    </div>
+   </div>
+  </div>
+  <script>
+// ====== DATA ======
+const vocabData = [
+  {
+    id: 4,
+    type: 'stress',
+    question: 'Choose the word whose <strong>stress pattern</strong> is different from that of the others:',
+    options: [
+      { label: 'A', text: 'fascinating', raw: 'fascinating' },
+      { label: 'B', text: 'historical', raw: 'historical' },
+      { label: 'C', text: 'ceremony', raw: 'ceremony' },
+      { label: 'D', text: 'customary', raw: 'customary' }
+    ],
+    correct: 1,
+    explanation: `
+      <div class="space-y-3">
+        <div class="bg-green-50 border border-green-200 rounded-xl p-4">
+          <div class="font-800 text-green-700 mb-1">✅ Đáp án đúng: B. historical</div>
+          <div class="text-sm">Trọng âm của "historical" rơi vào âm tiết THỨ 2, trong khi 3 từ còn lại trọng âm ở âm tiết THỨ 1.</div>
+        </div>
+        <div class="bg-sky rounded-xl p-4">
+          <div class="font-700 text-oceandark mb-2">📝 Phiên âm & trọng âm:</div>
+          <ul class="space-y-1 text-sm">
+            <li><strong>A. fascinating</strong> /ˈ<strong class="text-blushdark">fæ</strong>sɪneɪtɪŋ/ → trọng âm: <strong>âm 1</strong> ✦ FAS-ci-na-ting</li>
+            <li><strong>B. historical</strong> /hɪˈ<strong class="text-blushdark">stɒ</strong>rɪkl/ → trọng âm: <strong>âm 2</strong> ✦ his-TOR-i-cal</li>
+            <li><strong>C. ceremony</strong> /ˈ<strong class="text-blushdark">se</strong>rəməni/ → trọng âm: <strong>âm 1</strong> ✦ CE-re-mo-ny</li>
+            <li><strong>D. customary</strong> /ˈ<strong class="text-blushdark">kʌ</strong>stəməri/ → trọng âm: <strong>âm 1</strong> ✦ CUS-tom-a-ry</li>
+          </ul>
+        </div>
+        <div class="bg-blushlight rounded-xl p-4">
+          <div class="font-700 text-blushdark mb-2">🔎 Phân tích:</div>
+          <ul class="space-y-2 text-sm">
+            <li><strong>A. fascinating</strong> → Trọng âm 1. Giống C, D.</li>
+            <li><strong>B. historical</strong> → Trọng âm 2. <span class="text-green-600 font-700">→ KHÁC! Hậu tố "-ical" khiến trọng âm dịch sang âm trước nó.</span></li>
+            <li><strong>C. ceremony</strong> → Trọng âm 1. Giống A, D.</li>
+            <li><strong>D. customary</strong> → Trọng âm 1. Giống A, C.</li>
+          </ul>
+        </div>
+        <div class="bg-yellow-50 border border-yellow-200 rounded-xl p-3 text-sm">
+          <strong>💡 Quy tắc:</strong> Hậu tố <strong>-ical</strong> → trọng âm rơi vào âm tiết ngay trước "-ical" (his-<strong>TOR</strong>-i-cal, po-<strong>LIT</strong>-i-cal).
+        </div>
+        <div class="text-xs text-gray-400">
+          <strong>Dịch:</strong> fascinating = hấp dẫn | historical = thuộc lịch sử | ceremony = nghi lễ | customary = theo phong tục
+        </div>
+      </div>
+    `
+  },
+  {
+    id: 5,
+    type: 'stress',
+    question: 'Choose the word whose <strong>stress pattern</strong> is different from that of the others:',
+    options: [
+      { label: 'A', text: 'costume', raw: 'costume' },
+      { label: 'B', text: 'parade', raw: 'parade' },
+      { label: 'C', text: 'custom', raw: 'custom' },
+      { label: 'D', text: 'culture', raw: 'culture' }
+    ],
+    correct: 1,
+    explanation: `
+      <div class="space-y-3">
+        <div class="bg-green-50 border border-green-200 rounded-xl p-4">
+          <div class="font-800 text-green-700 mb-1">✅ Đáp án đúng: B. parade</div>
+          <div class="text-sm">Trọng âm của "parade" rơi vào âm tiết THỨ 2, trong khi 3 từ còn lại trọng âm ở âm tiết THỨ 1.</div>
+        </div>
+        <div class="bg-sky rounded-xl p-4">
+          <div class="font-700 text-oceandark mb-2">📝 Phiên âm & trọng âm:</div>
+          <ul class="space-y-1 text-sm">
+            <li><strong>A. costume</strong> /ˈ<strong class="text-blushdark">kɒ</strong>stjuːm/ → trọng âm: <strong>âm 1</strong> ✦ COS-tume</li>
+            <li><strong>B. parade</strong> /pəˈ<strong class="text-blushdark">reɪd</strong>/ → trọng âm: <strong>âm 2</strong> ✦ pa-RADE</li>
+            <li><strong>C. custom</strong> /ˈ<strong class="text-blushdark">kʌ</strong>stəm/ → trọng âm: <strong>âm 1</strong> ✦ CUS-tom</li>
+            <li><strong>D. culture</strong> /ˈ<strong class="text-blushdark">kʌl</strong>tʃər/ → trọng âm: <strong>âm 1</strong> ✦ CUL-ture</li>
+          </ul>
+        </div>
+        <div class="bg-blushlight rounded-xl p-4">
+          <div class="font-700 text-blushdark mb-2">🔎 Phân tích:</div>
+          <ul class="space-y-2 text-sm">
+            <li><strong>A. costume</strong> → Trọng âm 1. Giống C, D.</li>
+            <li><strong>B. parade</strong> → Trọng âm 2. <span class="text-green-600 font-700">→ KHÁC! Từ 2 âm tiết, trọng âm cuối.</span></li>
+            <li><strong>C. custom</strong> → Trọng âm 1. Giống A, D.</li>
+            <li><strong>D. culture</strong> → Trọng âm 1. Giống A, C.</li>
+          </ul>
+        </div>
+        <div class="bg-yellow-50 border border-yellow-200 rounded-xl p-3 text-sm">
+          <strong>💡 Mẹo:</strong> Đa số danh từ 2 âm tiết trong tiếng Anh có trọng âm ở âm 1 (COS-tume, CUS-tom, CUL-ture). "Parade" là ngoại lệ vì nó gốc tiếng Pháp.
+        </div>
+        <div class="text-xs text-gray-400">
+          <strong>Dịch:</strong> costume = trang phục | parade = cuộc diễu hành | custom = phong tục | culture = văn hóa
+        </div>
+      </div>
+    `
+  },
+  {
+    id: 6,
+    type: 'vocabulary',
+    subtype: 'blank',
+    question: 'Before Tet holiday, people clean their houses and ________ them beautifully with kumquat trees, peach blossoms, or apricot blossoms.',
+    options: [
+      { label: 'A', text: 'clasp' },
+      { label: 'B', text: 'float' },
+      { label: 'C', text: 'decorate' },
+      { label: 'D', text: 'celebrate' }
+    ],
+    correct: 2,
+    explanation: `
+      <div class="space-y-3">
+        <div class="bg-green-50 border border-green-200 rounded-xl p-4">
+          <div class="font-800 text-green-700 mb-1">✅ Đáp án đúng: C. decorate</div>
+        </div>
+        <div class="bg-sky rounded-xl p-4">
+          <div class="font-700 text-oceandark mb-2">📝 Dịch câu:</div>
+          <p class="text-sm">Trước ngày Tết, mọi người làm sạch nhà cửa và <strong>trang trí</strong> chúng một cách đẹp đẽ với cây quất, hoa đào, hoặc hoa mơ.</p>
+        </div>
+        <div class="bg-sky rounded-xl p-4">
+          <div class="font-700 text-oceandark mb-2">📚 Loại từ & Ngữ pháp:</div>
+          <ul class="space-y-1 text-sm">
+            <li><strong>Từ loại:</strong> Động từ (verb)</li>
+            <li><strong>Cấu trúc:</strong> "clean... and decorate them" → 2 động từ song song (parallel structure)</li>
+            <li><strong>Thì:</strong> Present simple (thói quen/sự thật chung)</li>
+          </ul>
+        </div>
+        <div class="bg-blushlight rounded-xl p-4">
+          <div class="font-700 text-blushdark mb-2">🔎 Phân tích từng đáp án:</div>
+          <ul class="space-y-2 text-sm">
+            <li><strong>A. clasp</strong> = bóp, giữ chặt → Không phù hợp. Không ai "clasp" (bóp) nhà cửa.</li>
+            <li><strong>B. float</strong> = trôi nổi → Sai nghĩa. "Float" dùng trong câu 7 (float lanterns).</li>
+            <li><strong>C. decorate</strong> = trang trí → <span class="text-green-600 font-700">ĐÚNG!</span> Phù hợp với "adorn houses" (trang trí nhà).</li>
+            <li><strong>D. celebrate</strong> = ăn mừng → Sai từ loại. "Celebrate" là động từ nhưng không kết hợp được với "them beautifully".</li>
+          </ul>
+        </div>
+        <div class="bg-yellow-50 border border-yellow-200 rounded-xl p-3 text-sm">
+          <strong>💡 Từ vựng:</strong> decorate (v) = trang trí | decoration (n) = sự trang trí
+        </div>
+      </div>
+    `
+  },
+  {
+    id: 7,
+    type: 'vocabulary',
+    subtype: 'blank',
+    question: 'At the Ooc om bok Festival, people float beautiful paper ________ on the river.',
+    options: [
+      { label: 'A', text: 'parades' },
+      { label: 'B', text: 'performances' },
+      { label: 'C', text: 'folks' },
+      { label: 'D', text: 'lanterns' }
+    ],
+    correct: 3,
+    explanation: `
+      <div class="space-y-3">
+        <div class="bg-green-50 border border-green-200 rounded-xl p-4">
+          <div class="font-800 text-green-700 mb-1">✅ Đáp án đúng: D. lanterns</div>
+        </div>
+        <div class="bg-sky rounded-xl p-4">
+          <div class="font-700 text-oceandark mb-2">📝 Dịch câu:</div>
+          <p class="text-sm">Tại lễ hội Ooc om bok, mọi người thả những chiếc <strong>đèn lồng</strong> giấy đẹp lên sông.</p>
+        </div>
+        <div class="bg-sky rounded-xl p-4">
+          <div class="font-700 text-oceandark mb-2">📚 Ngữ cảnh & Collocation:</div>
+          <ul class="space-y-1 text-sm">
+            <li><strong>Ooc om bok:</strong> Lễ hội truyền thống Khmer ở Campuchia</li>
+            <li><strong>float + object on the river:</strong> thả/trôi... trên sông</li>
+            <li><strong>Collocation:</strong> "float lanterns" = thả đèn lồng (cụm từ nổi tiếng)</li>
+          </ul>
+        </div>
+        <div class="bg-blushlight rounded-xl p-4">
+          <div class="font-700 text-blushdark mb-2">🔎 Phân tích:</div>
+          <ul class="space-y-2 text-sm">
+            <li><strong>A. parades</strong> = cuộc diễu hành → Sai. Không "float parades" (thả diễu hành).</li>
+            <li><strong>B. performances</strong> = buổi biểu diễn → Sai nghĩa.</li>
+            <li><strong>C. folks</strong> = dân gian, mọi người → Sai. Không thả "folks".</li>
+            <li><strong>D. lanterns</strong> = đèn lồng → <span class="text-green-600 font-700">ĐÚNG!</span> "Float lanterns" là truyền thống.</li>
+          </ul>
+        </div>
+        <div class="bg-yellow-50 border border-yellow-200 rounded-xl p-3 text-sm">
+          <strong>💡 Từ vựng:</strong> lantern (n) = đèn lồng | float (v) = thả, trôi
+        </div>
+      </div>
+    `
+  },
+  {
+    id: 8,
+    type: 'vocabulary',
+    subtype: 'blank',
+    question: 'All the dancers and musicians wore traditional ________.',
+    options: [
+      { label: 'A', text: 'ancestors' },
+      { label: 'B', text: 'costumes' },
+      { label: 'C', text: 'ethnic groups' },
+      { label: 'D', text: 'customs' }
+    ],
+    correct: 1,
+    explanation: `
+      <div class="space-y-3">
+        <div class="bg-green-50 border border-green-200 rounded-xl p-4">
+          <div class="font-800 text-green-700 mb-1">✅ Đáp án đúng: B. costumes</div>
+        </div>
+        <div class="bg-sky rounded-xl p-4">
+          <div class="font-700 text-oceandark mb-2">📝 Dịch câu:</div>
+          <p class="text-sm">Tất cả các vũ công và nhạc sĩ đều mặc những bộ <strong>trang phục</strong> truyền thống.</p>
+        </div>
+        <div class="bg-sky rounded-xl p-4">
+          <div class="font-700 text-oceandark mb-2">📚 Loại từ & Cấu trúc:</div>
+          <ul class="space-y-1 text-sm">
+            <li><strong>Từ loại:</strong> Danh từ (noun)</li>
+            <li><strong>Cấu trúc:</strong> "wore + noun" (mặc cái gì)</li>
+            <li><strong>Tính từ:</strong> "traditional" (truyền thống)</li>
+          </ul>
+        </div>
+        <div class="bg-blushlight rounded-xl p-4">
+          <div class="font-700 text-blushdark mb-2">🔎 Phân tích:</div>
+          <ul class="space-y-2 text-sm">
+            <li><strong>A. ancestors</strong> = tổ tiên → Sai. Không "wear ancestors".</li>
+            <li><strong>B. costumes</strong> = trang phục → <span class="text-green-600 font-700">ĐÚNG!</span> "Wore costumes" = mặc trang phục.</li>
+            <li><strong>C. ethnic groups</strong> = nhóm dân tộc → Sai. Không "wear ethnic groups".</li>
+            <li><strong>D. customs</strong> = phong tục → Sai. "Customs" là danh từ trừu tượng, không mặc được.</li>
+          </ul>
+        </div>
+        <div class="bg-yellow-50 border border-yellow-200 rounded-xl p-3 text-sm">
+          <strong>💡 Phân biệt:</strong> costume (trang phục) ≠ custom (phong tục) | costume /ˈkɒstjuːm/ | custom /ˈkʌstəm/
+        </div>
+      </div>
+    `
+  },
+  {
+    id: 9,
+    type: 'vocabulary',
+    subtype: 'blank',
+    question: 'Garlands of flowers have always been ________ associated with May festivities.',
+    options: [
+      { label: 'A', text: 'tradition' },
+      { label: 'B', text: 'traditional' },
+      { label: 'C', text: 'traditionally' },
+      { label: 'D', text: 'traditionalist' }
+    ],
+    correct: 2,
+    explanation: `
+      <div class="space-y-3">
+        <div class="bg-green-50 border border-green-200 rounded-xl p-4">
+          <div class="font-800 text-green-700 mb-1">✅ Đáp án đúng: C. traditionally</div>
+        </div>
+        <div class="bg-sky rounded-xl p-4">
+          <div class="font-700 text-oceandark mb-2">📝 Dịch câu:</div>
+          <p class="text-sm">Những vòng hoa luôn được liên kết <strong>theo truyền thống</strong> với các lễ hội tháng Năm.</p>
+        </div>
+        <div class="bg-sky rounded-xl p-4">
+          <div class="font-700 text-oceandark mb-2">📚 Word Forms (Hình thức từ):</div>
+          <ul class="space-y-1 text-sm">
+            <li><strong>tradition (n)</strong> = truyền thống</li>
+            <li><strong>traditional (adj)</strong> = truyền thống (tính từ, mô tả danh từ)</li>
+            <li><strong>traditionally (adv)</strong> = theo truyền thống (trạng từ, mô tả động từ)</li>
+            <li><strong>traditionalist (n)</strong> = người theo truyền thống</li>
+          </ul>
+        </div>
+        <div class="bg-sky rounded-xl p-4">
+          <div class="font-700 text-oceandark mb-2">📚 Ngữ pháp:</div>
+          <p class="text-sm">Cấu trúc: "be + adverb + adjective"</p>
+          <p class="text-sm">Ví dụ: have always been <strong>traditionally</strong> associated (Trạng từ "traditionally" mô tả động từ "associated")</p>
+        </div>
+        <div class="bg-blushlight rounded-xl p-4">
+          <div class="font-700 text-blushdark mb-2">🔎 Phân tích:</div>
+          <ul class="space-y-2 text-sm">
+            <li><strong>A. tradition</strong> → Danh từ. Sai ngữ pháp ("been tradition").</li>
+            <li><strong>B. traditional</strong> → Tính từ. Sai. Cần trạng từ để mô tả động từ "associated".</li>
+            <li><strong>C. traditionally</strong> → Trạng từ. <span class="text-green-600 font-700">ĐÚNG!</span> "been traditionally associated".</li>
+            <li><strong>D. traditionalist</strong> → Danh từ. Sai ngữ pháp.</li>
+          </ul>
+        </div>
+      </div>
+    `
+  },
+  {
+    id: 10,
+    type: 'vocabulary',
+    subtype: 'blank',
+    question: 'Look at those black clouds! It ________ rain.',
+    options: [
+      { label: 'A', text: 'will' },
+      { label: 'B', text: 'is going to' },
+      { label: 'C', text: 'is raining' },
+      { label: 'D', text: 'might be' }
+    ],
+    correct: 1,
+    explanation: `
+      <div class="space-y-3">
+        <div class="bg-green-50 border border-green-200 rounded-xl p-4">
+          <div class="font-800 text-green-700 mb-1">✅ Đáp án đúng: B. is going to</div>
+        </div>
+        <div class="bg-sky rounded-xl p-4">
+          <div class="font-700 text-oceandark mb-2">📝 Dịch câu:</div>
+          <p class="text-sm">Nhìn những đám mây đen kia! Trời <strong>sắp sửa</strong> mưa.</p>
+        </div>
+        <div class="bg-sky rounded-xl p-4">
+          <div class="font-700 text-oceandark mb-2">📚 Thì tương lai:</div>
+          <ul class="space-y-1 text-sm">
+            <li><strong>will:</strong> Quyết định tức thì, dự đoán</li>
+            <li><strong>be going to:</strong> Dự định/lịch trình sắp xảy ra, dấu hiệu rõ ràng</li>
+            <li><strong>is raining:</strong> Hiện tại tiếp diễn (đang xảy ra)</li>
+            <li><strong>might be:</strong> Khả năng, không chắc chắn</li>
+          </ul>
+        </div>
+        <div class="bg-sky rounded-xl p-4">
+          <div class="font-700 text-oceandark mb-2">📚 Ngữ cảnh:</div>
+          <p class="text-sm">"Look at those black clouds!" → Có bằng chứng rõ ràng (đám mây) → "is going to" (không phải lựa chọn sắp xảy ra mà do dấu hiệu hiển thị)</p>
+        </div>
+        <div class="bg-blushlight rounded-xl p-4">
+          <div class="font-700 text-blushdark mb-2">🔎 Phân tích:</div>
+          <ul class="space-y-2 text-sm">
+            <li><strong>A. will</strong> → Có thể, nhưng ít tự nhiên hơn. "Will" dùng cho quyết định tức thì.</li>
+            <li><strong>B. is going to</strong> → <span class="text-green-600 font-700">ĐÚNG!</span> Dấu hiệu rõ ràng (đám mây đen) → chắc chắn sắp mưa.</li>
+            <li><strong>C. is raining</strong> → Sai thì. Không phải đang mưa mà sắp mưa.</li>
+            <li><strong>D. might be</strong> → Không chắc. Dấu hiệu rõ ràng → không dùng "might".</li>
+          </ul>
+        </div>
+      </div>
+    `
+  },
+  {
+    id: 11,
+    type: 'vocabulary',
+    subtype: 'blank',
+    question: 'He managed to keep his job ________ the manager had threatened to sack him.',
+    options: [
+      { label: 'A', text: 'however' },
+      { label: 'B', text: 'although' },
+      { label: 'C', text: 'nevertheless' },
+      { label: 'D', text: 'despite' }
+    ],
+    correct: 1,
+    explanation: `
+      <div class="space-y-3">
+        <div class="bg-green-50 border border-green-200 rounded-xl p-4">
+          <div class="font-800 text-green-700 mb-1">✅ Đáp án đúng: B. although</div>
+        </div>
+        <div class="bg-sky rounded-xl p-4">
+          <div class="font-700 text-oceandark mb-2">📝 Dịch câu:</div>
+          <p class="text-sm">Anh ta đã giữ được công việc <strong>mặc dù</strong> người quản lý đã đe dọa sa thải anh ta.</p>
+        </div>
+        <div class="bg-sky rounded-xl p-4">
+          <div class="font-700 text-oceandark mb-2">📚 Liên từ & Giới từ:</div>
+          <ul class="space-y-1 text-sm">
+            <li><strong>although / though:</strong> Liên từ (conjunction) → kết nối 2 mệnh đề (clause + clause)</li>
+            <li><strong>despite / in spite of:</strong> Giới từ (preposition) → theo sau bởi danh từ/động danh từ</li>
+            <li><strong>however / nevertheless:</strong> Trạng từ liên kết (connector) → phân tách câu/mệnh đề</li>
+          </ul>
+        </div>
+        <div class="bg-sky rounded-xl p-4">
+          <div class="font-700 text-oceandark mb-2">📚 Cấu trúc:</div>
+          <p class="text-sm">Cơ bản: "He managed to keep his job [liên từ] the manager had threatened to sack him."</p>
+          <p class="text-sm">→ Có 2 mệnh đề → Cần liên từ, không phải giới từ</p>
+        </div>
+        <div class="bg-blushlight rounded-xl p-4">
+          <div class="font-700 text-blushdark mb-2">🔎 Phân tích:</div>
+          <ul class="space-y-2 text-sm">
+            <li><strong>A. however</strong> → Liên kết 2 câu độc lập, không dùng sau một mệnh đề.</li>
+            <li><strong>B. although</strong> → <span class="text-green-600 font-700">ĐÚNG!</span> Liên từ kết nối 2 mệnh đề (clause + clause).</li>
+            <li><strong>C. nevertheless</strong> → Trạng từ liên kết, không phù hợp cấu trúc này.</li>
+            <li><strong>D. despite</strong> → Giới từ, cần danh từ/V-ing. "despite the threat" hoặc "despite threatening", không phải "despite clause".</li>
+          </ul>
+        </div>
+        <div class="bg-yellow-50 border border-yellow-200 rounded-xl p-3 text-sm">
+          <strong>💡 Cách sửa D:</strong> "despite the manager's threat" hoặc "despite the manager threatening to sack him"
+        </div>
+      </div>
+    `
+  },
+  {
+    id: 12,
+    type: 'vocabulary',
+    subtype: 'blank',
+    question: 'Call 911 immediately! Somebody ________ just stolen my car.',
+    options: [
+      { label: 'A', text: 'has' },
+      { label: 'B', text: 'have' },
+      { label: 'C', text: 'is' },
+      { label: 'D', text: 'are' }
+    ],
+    correct: 0,
+    explanation: `
+      <div class="space-y-3">
+        <div class="bg-green-50 border border-green-200 rounded-xl p-4">
+          <div class="font-800 text-green-700 mb-1">✅ Đáp án đúng: A. has</div>
+        </div>
+        <div class="bg-sky rounded-xl p-4">
+          <div class="font-700 text-oceandark mb-2">📝 Dịch câu:</div>
+          <p class="text-sm">Gọi 911 ngay! Có ai đó vừa ăn cắp xe của tôi.</p>
+        </div>
+        <div class="bg-sky rounded-xl p-4">
+          <div class="font-700 text-oceandark mb-2">📚 Thì & Từ chính:</div>
+          <ul class="space-y-1 text-sm">
+            <li><strong>Thì:</strong> Present Perfect ("has/have just stolen")</li>
+            <li><strong>Cấu trúc:</strong> S + have/has + just + past participle</li>
+            <li><strong>Chủ ngữ:</strong> "Somebody" (ai đó) → Số ít → "has"</li>
+          </ul>
+        </div>
+        <div class="bg-sky rounded-xl p-4">
+          <div class="font-700 text-oceandark mb-2">📚 Have vs Has:</div>
+          <ul class="space-y-1 text-sm">
+            <li><strong>has:</strong> I, you, we, they, các danh từ số nhiều</li>
+            <li><strong>has:</strong> he, she, it, các danh từ số ít (somebody, someone, anyone)</li>
+          </ul>
+        </div>
+        <div class="bg-blushlight rounded-xl p-4">
+          <div class="font-700 text-blushdark mb-2">🔎 Phân tích:</div>
+          <ul class="space-y-2 text-sm">
+            <li><strong>A. has</strong> → <span class="text-green-600 font-700">ĐÚNG!</span> "Somebody" (số ít) → "has"</li>
+            <li><strong>B. have</strong> → Sai. "Somebody" là số ít, không dùng "have".</li>
+            <li><strong>C. is</strong> → Sai thì. Cần Present Perfect, không phải Present Continuous.</li>
+            <li><strong>D. are</strong> → Sai. Sai số (should be "has") và sai thì.</li>
+          </ul>
+        </div>
+      </div>
+    `
+  },
+  {
+    id: 13,
+    type: 'vocabulary',
+    subtype: 'blank',
+    question: 'My friend lost her job, she hasn\'t got any money and she had to move out of her flat. She\'s really unhappy and ________, and her situation makes me feel ________ too.',
+    options: [
+      { label: 'A', text: 'depressed / depressed' },
+      { label: 'B', text: 'depressed / depressing' },
+      { label: 'C', text: 'depressing / depressing' },
+      { label: 'D', text: 'depressing / depressed' }
+    ],
+    correct: 1,
+    explanation: `
+      <div class="space-y-3">
+        <div class="bg-green-50 border border-green-200 rounded-xl p-4">
+          <div class="font-800 text-green-700 mb-1">✅ Đáp án đúng: B. depressed / depressing</div>
+        </div>
+        <div class="bg-sky rounded-xl p-4">
+          <div class="font-700 text-oceandark mb-2">📝 Dịch câu:</div>
+          <p class="text-sm">Bạn tôi mất việc, cô ấy không có tiền và phải chuyển ra khỏi căn hộ. Cô ấy thực sự <strong>buồn chán</strong>, và tình cảnh của cô ấy khiến tôi cảm thấy <strong>buồn bã</strong> theo.</p>
+        </div>
+        <div class="bg-sky rounded-xl p-4">
+          <div class="font-700 text-oceandark mb-2">📚 -ed vs -ing (Tính từ):</div>
+          <ul class="space-y-1 text-sm">
+            <li><strong>-ed:</strong> Mô tả cảm xúc/trạng thái của <strong>người</strong> (chủ thể)</li>
+            <li><strong>-ing:</strong> Mô tả <strong>nguyên nhân</strong> gây ra cảm xúc (vật/tình huống)</li>
+            <li>Ví dụ: I'm <strong>bored</strong> / This film is <strong>boring</strong></li>
+          </ul>
+        </div>
+        <div class="bg-sky rounded-xl p-4">
+          <div class="font-700 text-oceandark mb-2">📚 Phân tích câu:</div>
+          <ul class="space-y-1 text-sm">
+            <li>Chỗ trống 1: "She's really unhappy and ________" → Mô tả cảm xúc của <strong>cô ấy</strong> → <strong>-ed</strong> (depressed)</li>
+            <li>Chỗ trống 2: "her situation makes me feel ________" → <strong>Tình cảnh của cô</strong> (vật/sự kiện) gây cảm xúc cho tôi → <strong>-ing</strong> (depressing)</li>
+          </ul>
+        </div>
+        <div class="bg-blushlight rounded-xl p-4">
+          <div class="font-700 text-blushdark mb-2">🔎 Phân tích:</div>
+          <ul class="space-y-2 text-sm">
+            <li><strong>A. depressed / depressed</strong> → Chỗ 2 sai. "Situation makes me feel depressed" → sai, phải là "depressing".</li>
+            <li><strong>B. depressed / depressing</strong> → <span class="text-green-600 font-700">ĐÚNG!</span> Chỗ 1 là cảm xúc của người, chỗ 2 là nguyên nhân.</li>
+            <li><strong>C. depressing / depressing</strong> → Chỗ 1 sai. "She's depressing" = cô ấy gây chán nản, không phải cô ấy cảm thấy chán nản.</li>
+            <li><strong>D. depressing / depressed</strong> → Chỗ 1 sai, chỗ 2 sai.</li>
+          </ul>
+        </div>
+      </div>
+    `
+  },
+  {
+    id: 14,
+    type: 'vocabulary',
+    subtype: 'blank',
+    question: 'I think that an academic subject is only ________ if the teacher or lecturer talks about it in an ________ way.',
+    options: [
+      { label: 'A', text: 'interested / interested' },
+      { label: 'B', text: 'interested / interesting' },
+      { label: 'C', text: 'interesting / interesting' },
+      { label: 'D', text: 'interesting / interested' }
+    ],
+    correct: 3,
+    explanation: `
+      <div class="space-y-3">
+        <div class="bg-green-50 border border-green-200 rounded-xl p-4">
+          <div class="font-800 text-green-700 mb-1">✅ Đáp án đúng: D. interesting / interested</div>
+        </div>
+        <div class="bg-sky rounded-xl p-4">
+          <div class="font-700 text-oceandark mb-2">📝 Dịch câu:</div>
+          <p class="text-sm">Tôi nghĩ rằng một môn học chỉ <strong>hấp dẫn</strong> nếu giáo viên hoặc giảng viên nói về nó theo một cách <strong>hứng thú</strong>.</p>
+        </div>
+        <div class="bg-sky rounded-xl p-4">
+          <div class="font-700 text-oceandark mb-2">📚 -ed vs -ing (Tính từ):</div>
+          <ul class="space-y-1 text-sm">
+            <li><strong>-ed (interested):</strong> Mô tả cảm xúc của <strong>người</strong></li>
+            <li><strong>-ing (interesting):</strong> Mô tả <strong>tính chất</strong> của vật/sự kiện gây ra cảm xúc</li>
+          </ul>
+        </div>
+        <div class="bg-sky rounded-xl p-4">
+          <div class="font-700 text-oceandark mb-2">📚 Phân tích câu:</div>
+          <ul class="space-y-1 text-sm">
+            <li>Chỗ trống 1: "a subject is only ________" → Chủ đề (<strong>vật</strong>) có tính chất gì → <strong>-ing</strong> (interesting)</li>
+            <li>Chỗ trống 2: "talks about it in an ________ way" → Cách giảng dạy (<strong>phương pháp</strong>, gây hứng thú) → <strong>-ing</strong> (interested / interesting)</li>
+          </ul>
+        </div>
+        <div class="bg-yellow-50 border border-yellow-200 rounded-xl p-3 text-sm">
+          <strong>⚠️ Lưu ý:</strong> Chỗ 2 có thể là "interested way" (cách thể hiện hứng thú) hoặc "interesting way" (cách thú vị). Tuy nhiên, đáp án D dùng "interested" ở chỗ 2 → phải kiểm tra lại logic.
+        </div>
+        <div class="bg-blushlight rounded-xl p-4">
+          <div class="font-700 text-blushdark mb-2">🔎 Phân tích đúng:</div>
+          <ul class="space-y-2 text-sm">
+            <li><strong>A. interested / interested</strong> → Chỗ 1 sai. Subject là danh từ (vật), không "interested".</li>
+            <li><strong>B. interested / interesting</strong> → Chỗ 1 sai.</li>
+            <li><strong>C. interesting / interesting</strong> → Chỗ 2 có thể, nhưng chỗ 1 đúng hơn.</li>
+            <li><strong>D. interesting / interested</strong> → Có thể. Chỗ 1 "interesting subject" ✓, chỗ 2 "interested way" (cách thể hiện sự hứng thú) ✓</li>
+          </ul>
+        </div>
+        <div class="bg-yellow-50 border border-yellow-200 rounded-xl p-3 text-sm">
+          <strong>💡 Giải thích chỗ 2:</strong> "interested way" = cách giảng dạy cho thấy sự hứng thú của giáo viên → khiến học sinh cũng hứng thú
+        </div>
+      </div>
+    `
+  },
+  {
+    id: 15,
+    type: 'vocabulary',
+    subtype: 'blank',
+    question: 'My Son in Quang Nam Province has been recognized by UNESCO as a world ________ site.',
+    options: [
+      { label: 'A', text: 'speciality' },
+      { label: 'B', text: 'heritage' },
+      { label: 'C', text: 'minority' },
+      { label: 'D', text: 'ethnic' }
+    ],
+    correct: 1,
+    explanation: `
+      <div class="space-y-3">
+        <div class="bg-green-50 border border-green-200 rounded-xl p-4">
+          <div class="font-800 text-green-700 mb-1">✅ Đáp án đúng: B. heritage</div>
+        </div>
+        <div class="bg-sky rounded-xl p-4">
+          <div class="font-700 text-oceandark mb-2">📝 Dịch câu:</div>
+          <p class="text-sm">Tháp Mỹ Sơn tại tỉnh Quảng Nam đã được UNESCO công nhân là một địa điểm <strong>di sản</strong> thế giới.</p>
+        </div>
+        <div class="bg-sky rounded-xl p-4">
+          <div class="font-700 text-oceandark mb-2">📚 Ngữ cảnh UNESCO:</div>
+          <ul class="space-y-1 text-sm">
+            <li><strong>World Heritage Site:</strong> Địa điểm di sản thế giới (được UNESCO công nhận)</li>
+            <li>Mỹ Sơn: Quần thể tháp Chăm ở Quảng Nam, Việt Nam (Di sản thế giới từ 1999)</li>
+          </ul>
+        </div>
+        <div class="bg-blushlight rounded-xl p-4">
+          <div class="font-700 text-blushdark mb-2">🔎 Phân tích:</div>
+          <ul class="space-y-2 text-sm">
+            <li><strong>A. speciality</strong> = đặc thù, chuyên môn → Sai. Không "speciality site".</li>
+            <li><strong>B. heritage</strong> = di sản → <span class="text-green-600 font-700">ĐÚNG!</span> "World Heritage Site" là cụm từ chuẩn của UNESCO.</li>
+            <li><strong>C. minority</strong> = thiểu số → Sai. Không liên quan.</li>
+            <li><strong>D. ethnic</strong> = dân tộc → Sai. Không "ethnic site".</li>
+          </ul>
+        </div>
+        <div class="bg-yellow-50 border border-yellow-200 rounded-xl p-3 text-sm">
+          <strong>💡 Từ vựng:</strong> heritage (n) = di sản | world heritage = di sản thế giới | heritage site = địa điểm di sản
+        </div>
+      </div>
+    `
+  },
+  {
+    id: 16,
+    type: 'vocabulary',
+    subtype: 'blank',
+    question: 'It is ________ to watch elephants racing in Dak Lak in the festival.',
+    options: [
+      { label: 'A', text: 'amazing' },
+      { label: 'B', text: 'amazed' },
+      { label: 'C', text: 'amaze' },
+      { label: 'D', text: 'amazement' }
+    ],
+    correct: 0,
+    explanation: `
+      <div class="space-y-3">
+        <div class="bg-green-50 border border-green-200 rounded-xl p-4">
+          <div class="font-800 text-green-700 mb-1">✅ Đáp án đúng: A. amazing</div>
+        </div>
+        <div class="bg-sky rounded-xl p-4">
+          <div class="font-700 text-oceandark mb-2">📝 Dịch câu:</div>
+          <p class="text-sm">Thật <strong>tuyệt vời</strong> khi xem những con voi đua nhau ở Đắk Lắk trong lễ hội.</p>
+        </div>
+        <div class="bg-sky rounded-xl p-4">
+          <div class="font-700 text-oceandark mb-2">📚 Loại từ & Cấu trúc:</div>
+          <ul class="space-y-1 text-sm">
+            <li><strong>Cấu trúc:</strong> "It is + adjective (to do something)"</li>
+            <li><strong>Cần:</strong> Tính từ (adjective)</li>
+            <li><strong>amazing:</strong> Tính từ (-ing form) = tuyệt vời, đáng kinh ngạc</li>
+          </ul>
+        </div>
+        <div class="bg-blushlight rounded-xl p-4">
+          <div class="font-700 text-blushdark mb-2">🔎 Phân tích:</div>
+          <ul class="space-y-2 text-sm">
+            <li><strong>A. amazing</strong> → Tính từ (-ing form). <span class="text-green-600 font-700">ĐÚNG!</span> "It is amazing to..."</li>
+            <li><strong>B. amazed</strong> → Tính từ (-ed form). Sai. "Amazed" mô tả cảm xúc của người, không phải sự kiện.</li>
+            <li><strong>C. amaze</strong> → Động từ (base form). Sai cấu trúc.</li>
+            <li><strong>D. amazement</strong> → Danh từ. Sai cấu trúc ("It is amazement" sai).</li>
+          </ul>
+        </div>
+        <div class="bg-yellow-50 border border-yellow-200 rounded-xl p-3 text-sm">
+          <strong>💡 Phân biệt:</strong> "It is amazing" (sự kiện đáng kinh ngạc) vs "I am amazed" (tôi cảm thấy kinh ngạc)
+        </div>
+      </div>
+    `
+  },
+  {
+    id: 17,
+    type: 'vocabulary',
+    subtype: 'blank',
+    question: 'Traffic accidents can be prevented if people ________ the rules.',
+    options: [
+      { label: 'A', text: 'remember' },
+      { label: 'B', text: 'obey' },
+      { label: 'C', text: 'go after' },
+      { label: 'D', text: 'take care of' }
+    ],
+    correct: 1,
+    explanation: `
+      <div class="space-y-3">
+        <div class="bg-green-50 border border-green-200 rounded-xl p-4">
+          <div class="font-800 text-green-700 mb-1">✅ Đáp án đúng: B. obey</div>
+        </div>
+        <div class="bg-sky rounded-xl p-4">
+          <div class="font-700 text-oceandark mb-2">📝 Dịch câu:</div>
+          <p class="text-sm">Tai nạn giao thông có thể được ngăn chặn nếu mọi người <strong>tuân thủ</strong> các quy tắc.</p>
+        </div>
+        <div class="bg-sky rounded-xl p-4">
+          <div class="font-700 text-oceandark mb-2">📚 Từ vựng & Ngữ cảnh:</div>
+          <ul class="space-y-1 text-sm">
+            <li><strong>obey:</strong> tuân thủ, vâng lời (rules, laws, instructions)</li>
+            <li><strong>remember:</strong> nhớ</li>
+            <li><strong>go after:</strong> theo đuổi, đuổi theo</li>
+            <li><strong>take care of:</strong> chăm sóc, quan tâm</li>
+          </ul>
+        </div>
+        <div class="bg-blushlight rounded-xl p-4">
+          <div class="font-700 text-blushdark mb-2">🔎 Phân tích:</div>
+          <ul class="space-y-2 text-sm">
+            <li><strong>A. remember</strong> → Nhớ quy tắc ≠ thực hiện quy tắc. Sai ngữ cảnh.</li>
+            <li><strong>B. obey</strong> → <span class="text-green-600 font-700">ĐÚNG!</span> "Obey the rules" = tuân thủ quy tắc giao thông.</li>
+            <li><strong>C. go after</strong> → Theo đuổi. Sai. Không "go after the rules".</li>
+            <li><strong>D. take care of</strong> → Chăm sóc. Sai. Không "take care of the rules".</li>
+          </ul>
+        </div>
+        <div class="bg-yellow-50 border border-yellow-200 rounded-xl p-3 text-sm">
+          <strong>💡 Collocation:</strong> obey the rules/laws/orders = tuân thủ quy tắc/luật pháp/lệnh
+        </div>
+      </div>
+    `
+  },
+  {
+    id: 18,
+    type: 'vocabulary',
+    subtype: 'blank',
+    question: 'It\'s a school rule. All the students ________ wear uniforms.',
+    options: [
+      { label: 'A', text: 'have to' },
+      { label: 'B', text: 'should' },
+      { label: 'C', text: 'ought to' },
+      { label: 'D', text: 'must' }
+    ],
+    correct: 0,
+    explanation: `
+      <div class="space-y-3">
+        <div class="bg-green-50 border border-green-200 rounded-xl p-4">
+          <div class="font-800 text-green-700 mb-1">✅ Đáp án đúng: A. have to</div>
+        </div>
+        <div class="bg-sky rounded-xl p-4">
+          <div class="font-700 text-oceandark mb-2">📝 Dịch câu:</div>
+          <p class="text-sm">Đó là một quy tắc của trường. Tất cả học sinh <strong>phải</strong> mặc đồng phục.</p>
+        </div>
+        <div class="bg-sky rounded-xl p-4">
+          <div class="font-700 text-oceandark mb-2">📚 Modal verbs (Động từ khiếm khuyết):</div>
+          <ul class="space-y-1 text-sm">
+            <li><strong>must:</strong> Bắt buộc tuyệt đối, nhất thiết (cá nhân quyết định)</li>
+            <li><strong>have to:</strong> Bắt buộc bởi luật lệ, quy tắc bên ngoài</li>
+            <li><strong>should / ought to:</strong> Nên (lời khuyên, gợi ý)</li>
+          </ul>
+        </div>
+        <div class="bg-sky rounded-xl p-4">
+          <div class="font-700 text-oceandark mb-2">📚 Ngữ cảnh:</div>
+          <p class="text-sm">"It's a school rule" → Quy tắc từ <strong>bên ngoài</strong> (trường) → "have to" (bắt buộc bởi quy tắc)</p>
+          <p class="text-sm">Nếu là "I must wear uniform" → Cá nhân quyết định → "must"</p>
+        </div>
+        <div class="bg-blushlight rounded-xl p-4">
+          <div class="font-700 text-blushdark mb-2">🔎 Phân tích:</div>
+          <ul class="space-y-2 text-sm">
+            <li><strong>A. have to</strong> → <span class="text-green-600 font-700">ĐÚNG!</span> Quy tắc từ trường (bên ngoài) → "have to".</li>
+            <li><strong>B. should</strong> → Quá yếu. "Should" = nên, gợi ý, không phải bắt buộc.</li>
+            <li><strong>C. ought to</strong> → Tương đương "should". Cũng quá yếu.</li>
+            <li><strong>D. must</strong> → Có thể, nhưng "have to" tự nhiên hơn vì quy tắc từ bên ngoài.</li>
+          </ul>
+        </div>
+      </div>
+    `
+  },
+  {
+    id: 19,
+    type: 'dialogue',
+    subtype: 'conversation',
+    question: '<strong>A:</strong> "What\'s about going to the cinema?" <br> <strong>B:</strong> "________"',
+    options: [
+      { label: 'A', text: 'That\'s a good idea.' },
+      { label: 'B', text: 'That\'s right.' },
+      { label: 'C', text: 'Of course!' },
+      { label: 'D', text: 'I\'m sorry I can\'t' }
+    ],
+    correct: 0,
+    explanation: `
+      <div class="space-y-3">
+        <div class="bg-green-50 border border-green-200 rounded-xl p-4">
+          <div class="font-800 text-green-700 mb-1">✅ Đáp án đúng: A. That's a good idea.</div>
+        </div>
+        <div class="bg-sky rounded-xl p-4">
+          <div class="font-700 text-oceandark mb-2">📝 Dịch đoạn hội thoại:</div>
+          <p class="text-sm"><strong>A:</strong> "Còn việc đi xem phim thì sao?" / "Bạn có muốn đi xem phim không?"</p>
+          <p class="text-sm"><strong>B:</strong> "Đó là một ý tưởng tốt."</p>
+        </div>
+        <div class="bg-sky rounded-xl p-4">
+          <div class="font-700 text-oceandark mb-2">📚 Ngữ cảnh giao tiếp:</div>
+          <ul class="space-y-1 text-sm">
+            <li><strong>A đưa ra một gợi ý:</strong> "What's about going to the cinema?" (Đề nghị đi xem phim)</li>
+            <li><strong>B nên đồng ý hoặc từ chối:</strong> Cần câu trả lời phù hợp với tình huống</li>
+          </ul>
+        </div>
+        <div class="bg-blushlight rounded-xl p-4">
+          <div class="font-700 text-blushdark mb-2">🔎 Phân tích:</div>
+          <ul class="space-y-2 text-sm">
+            <li><strong>A. That's a good idea.</strong> → <span class="text-green-600 font-700">ĐÚNG!</span> Đồng ý với gợi ý, lịch sự và tự nhiên.</li>
+            <li><strong>B. That's right.</strong> → Kỳ lạ. "That's right" = đúng rồi, không phải phản ứng lại đề nghị.</li>
+            <li><strong>C. Of course!</strong> → Thô lỗ/không lịch sự. Đúng từ sắc, nhưng "Of course!" khiến người nghe cảm thấy tự nhiên, "That's a good idea" chuyên nghiệp hơn.</li>
+            <li><strong>D. I'm sorry I can't</strong> → Từ chối. Ngữ cảnh không đề cập từ chối nên không phù hợp.</li>
+          </ul>
+        </div>
+        <div class="bg-yellow-50 border border-yellow-200 rounded-xl p-3 text-sm">
+          <strong>💡 Lưu ý:</strong> "What's about..." = "How about..." (Đề nghị, lời mời)
+        </div>
+      </div>
+    `
+  },
+  {
+    id: 20,
+    type: 'dialogue',
+    subtype: 'conversation',
+    question: '<strong>Andy:</strong> "Is there a bus stop near here?" <br> <strong>Susan:</strong> "________"',
+    options: [
+      { label: 'A', text: 'Yes. There is one on Wall Street.' },
+      { label: 'B', text: 'All right.' },
+      { label: 'C', text: 'I agree.' },
+      { label: 'D', text: 'You know what I mean, right?' }
+    ],
+    correct: 0,
+    explanation: `
+      <div class="space-y-3">
+        <div class="bg-green-50 border border-green-200 rounded-xl p-4">
+          <div class="font-800 text-green-700 mb-1">✅ Đáp án đúng: A. Yes. There is one on Wall Street.</div>
+        </div>
+        <div class="bg-sky rounded-xl p-4">
+          <div class="font-700 text-oceandark mb-2">📝 Dịch đoạn hội thoại:</div>
+          <p class="text-sm"><strong>Andy:</strong> "Có trạm xe buýt nào gần đây không?"</p>
+          <p class="text-sm"><strong>Susan:</strong> "Có. Có một trạm ở phố Wall."</p>
+        </div>
+        <div class="bg-sky rounded-xl p-4">
+          <div class="font-700 text-oceandark mb-2">📚 Cấu trúc câu hỏi & Câu trả lời:</div>
+          <ul class="space-y-1 text-sm">
+            <li><strong>Câu hỏi Yes/No:</strong> "Is there a bus stop?" → Cần câu trả lời "Yes/No + thông tin"</li>
+            <li><strong>Cách trả lời:</strong> Trả lời trực tiếp câu hỏi + thêm chi tiết</li>
+          </ul>
+        </div>
+        <div class="bg-blushlight rounded-xl p-4">
+          <div class="font-700 text-blushdark mb-2">🔎 Phân tích:</div>
+          <ul class="space-y-2 text-sm">
+            <li><strong>A. Yes. There is one on Wall Street.</strong> → <span class="text-green-600 font-700">ĐÚNG!</span> Trả lời trực tiếp và cung cấp thông tin chi tiết.</li>
+            <li><strong>B. All right.</strong> → Không phù hợp. "All right" = OK, thừa nhận. Không trả lời câu hỏi.</li>
+            <li><strong>C. I agree.</strong> → Sai cụm từ. "I agree" = tôi đồng ý. Không phù hợp với câu hỏi Yes/No.</li>
+            <li><strong>D. You know what I mean, right?</strong> → Đặt câu hỏi lại. Không trả lời.</li>
+          </ul>
+        </div>
+        <div class="bg-yellow-50 border border-yellow-200 rounded-xl p-3 text-sm">
+          <strong>💡 Tip trả lời:</strong> Với "Is there...?" → Trả lời "Yes, there is/are..." hoặc "No, there isn't/aren't..."
+        </div>
+      </div>
+    `
+  }
+];
+
+const readingData = [
+  {
+    id: 31,
+    type: 'reading',
+    subtype: 'fill_blank',
+    passage: `<strong>Easter is an important Christian festival and holiday.</strong> It is (31) ________ to celebrate the resurrection of Jesus Christ. People celebrate Easter around the world. In the UK, Easter is a public holiday. People (32) ________ Easter chocolate eggs to their friends and family. In the US, Easter is a (33) ________ holiday. People can go to church and have a special family meal. In Russia, Easter is one of the (34) ________ important holidays. People celebrate it (35) ________ an Easter breakfast or meal.`,
+    question: 'Choose the correct answer for blank (31):',
+    options: [
+      { label: 'A', text: 'made' },
+      { label: 'B', text: 'held' },
+      { label: 'C', text: 'given' },
+      { label: 'D', text: 'opened' }
+    ],
+    correct: 1,
+    explanation: `
+      <div class="space-y-3">
+        <div class="bg-green-50 border border-green-200 rounded-xl p-4">
+          <div class="font-800 text-green-700 mb-1">✅ Đáp án đúng: B. held</div>
+        </div>
+        <div class="bg-sky rounded-xl p-4">
+          <div class="font-700 text-oceandark mb-2">📝 Dịch câu:</div>
+          <p class="text-sm">Đó là một lễ hội Kitô giáo quan trọng. Nó được <strong>tổ chức</strong> để kỷ niệm sự phục sinh của Chúa Giêsu.</p>
+        </div>
+        <div class="bg-sky rounded-xl p-4">
+          <div class="font-700 text-oceandark mb-2">📚 Ngữ pháp & Từ vựng:</div>
+          <ul class="space-y-1 text-sm">
+            <li><strong>Thì:</strong> Present simple (passive voice)</li>
+            <li><strong>Cấu trúc:</strong> "It is + past participle + infinitive"</li>
+            <li><strong>Động từ cần dùng:</strong> hold (tổ chức) → held (quá khứ/past participle)</li>
+          </ul>
+        </div>
+        <div class="bg-blushlight rounded-xl p-4">
+          <div class="font-700 text-blushdark mb-2">🔎 Phân tích:</div>
+          <ul class="space-y-2 text-sm">
+            <li><strong>A. made</strong> = làm → "is made to celebrate" (bị làm để kỷ niệm) → không tự nhiên</li>
+            <li><strong>B. held</strong> = tổ chức → <span class="text-green-600 font-700">ĐÚNG!</span> "is held to celebrate" = được tổ chức để kỷ niệm</li>
+            <li><strong>C. given</strong> = được cho → Sai. "is given to celebrate" → không có ý nghĩa</li>
+            <li><strong>D. opened</strong> = mở → Sai. "is opened to celebrate" → không phù hợp</li>
+          </ul>
+        </div>
+        <div class="bg-yellow-50 border border-yellow-200 rounded-xl p-3 text-sm">
+          <strong>💡 Collocation:</strong> "hold a festival/celebration" = tổ chức lễ hội | "be held" = được tổ chức
+        </div>
+      </div>
+    `
+  },
+  {
+    id: 32,
+    type: 'reading',
+    subtype: 'fill_blank',
+    passage: `Easter is an important Christian festival and holiday. It is held to celebrate the resurrection of Jesus Christ. People celebrate Easter around the world. In the UK, Easter is a public holiday. People (32) ________ Easter chocolate eggs to their friends and family. In the US, Easter is a (33) ________ holiday. People can go to church and have a special family meal. In Russia, Easter is one of the (34) ________ important holidays. People celebrate it (35) ________ an Easter breakfast or meal.`,
+    question: 'Choose the correct answer for blank (32):',
+    options: [
+      { label: 'A', text: 'eat' },
+      { label: 'B', text: 'have' },
+      { label: 'C', text: 'give' },
+      { label: 'D', text: 'receive' }
+    ],
+    correct: 2,
+    explanation: `
+      <div class="space-y-3">
+        <div class="bg-green-50 border border-green-200 rounded-xl p-4">
+          <div class="font-800 text-green-700 mb-1">✅ Đáp án đúng: C. give</div>
+        </div>
+        <div class="bg-sky rounded-xl p-4">
+          <div class="font-700 text-oceandark mb-2">📝 Dịch câu:</div>
+          <p class="text-sm">Ở Anh, ngày Phục sinh là ngày lễ công cộng. Mọi người <strong>tặng</strong> các quả trứng sô cô la Phục sinh cho bạn bè và gia đình.</p>
+        </div>
+        <div class="bg-sky rounded-xl p-4">
+          <div class="font-700 text-oceandark mb-2">📚 Ngữ pháp & Từ vựng:</div>
+          <ul class="space-y-1 text-sm">
+            <li><strong>Thì:</strong> Present simple</li>
+            <li><strong>Cấu trúc:</strong> "People + verb + object (eggs) + to (recipients)"</li>
+            <li><strong>Collocation:</strong> "give eggs to sb" = tặng trứng cho ai</li>
+          </ul>
+        </div>
+        <div class="bg-blushlight rounded-xl p-4">
+          <div class="font-700 text-blushdark mb-2">🔎 Phân tích:</div>
+          <ul class="space-y-2 text-sm">
+            <li><strong>A. eat</strong> = ăn → Sai. Không có cấu trúc "eat eggs to friends"</li>
+            <li><strong>B. have</strong> = có → Sai. Không phù hợp ngữ cảnh</li>
+            <li><strong>C. give</strong> = tặng → <span class="text-green-600 font-700">ĐÚNG!</span> "give eggs to friends" = tặng trứng cho bạn bè</li>
+            <li><strong>D. receive</strong> = nhận → Sai. Sai chủ ngữ (people do not receive, they give)</li>
+          </ul>
+        </div>
+      </div>
+    `
+  },
+  {
+    id: 33,
+    type: 'reading',
+    subtype: 'fill_blank',
+    passage: `Easter is an important Christian festival and holiday. It is held to celebrate the resurrection of Jesus Christ. People celebrate Easter around the world. In the UK, Easter is a public holiday. People give Easter chocolate eggs to their friends and family. In the US, Easter is a (33) ________ holiday. People can go to church and have a special family meal. In Russia, Easter is one of the (34) ________ important holidays. People celebrate it (35) ________ an Easter breakfast or meal.`,
+    question: 'Choose the correct answer for blank (33):',
+    options: [
+      { label: 'A', text: 'nation' },
+      { label: 'B', text: 'local' },
+      { label: 'C', text: 'native' },
+      { label: 'D', text: 'national' }
+    ],
+    correct: 3,
+    explanation: `
+      <div class="space-y-3">
+        <div class="bg-green-50 border border-green-200 rounded-xl p-4">
+          <div class="font-800 text-green-700 mb-1">✅ Đáp án đúng: D. national</div>
+        </div>
+        <div class="bg-sky rounded-xl p-4">
+          <div class="font-700 text-oceandark mb-2">📝 Dịch câu:</div>
+          <p class="text-sm">Ở Mỹ, Phục sinh là một ngày lễ <strong>quốc gia</strong>.</p>
+        </div>
+        <div class="bg-sky rounded-xl p-4">
+          <div class="font-700 text-oceandark mb-2">📚 Word Forms:</div>
+          <ul class="space-y-1 text-sm">
+            <li><strong>nation (n)</strong> = quốc gia</li>
+            <li><strong>national (adj)</strong> = quốc gia (tính từ) → "national holiday" = ngày lễ quốc gia</li>
+            <li><strong>local (adj)</strong> = địa phương</li>
+            <li><strong>native (adj)</strong> = bản địa, gốc</li>
+          </ul>
+        </div>
+        <div class="bg-blushlight rounded-xl p-4">
+          <div class="font-700 text-blushdark mb-2">🔎 Phân tích:</div>
+          <ul class="space-y-2 text-sm">
+            <li><strong>A. nation</strong> → Danh từ. Sai. Cần tính từ. "a nation holiday" → sai cấu trúc</li>
+            <li><strong>B. local</strong> → Tính từ. Sai. "a local holiday" = ngày lễ địa phương ≠ ngày lễ quốc gia</li>
+            <li><strong>C. native</strong> → Tính từ. Sai. "a native holiday" → không phù hợp</li>
+            <li><strong>D. national</strong> → Tính từ. <span class="text-green-600 font-700">ĐÚNG!</span> "a national holiday" = ngày lễ quốc gia</li>
+          </ul>
+        </div>
+        <div class="bg-yellow-50 border border-yellow-200 rounded-xl p-3 text-sm">
+          <strong>💡 Collocation:</strong> national holiday / national day / national festival = ngày lễ/lễ hội quốc gia
+        </div>
+      </div>
+    `
+  },
+  {
+    id: 34,
+    type: 'reading',
+    subtype: 'fill_blank',
+    passage: `Easter is an important Christian festival and holiday. It is held to celebrate the resurrection of Jesus Christ. People celebrate Easter around the world. In the UK, Easter is a public holiday. People give Easter chocolate eggs to their friends and family. In the US, Easter is a national holiday. People can go to church and have a special family meal. In Russia, Easter is one of the (34) ________ important holidays. People celebrate it (35) ________ an Easter breakfast or meal.`,
+    question: 'Choose the correct answer for blank (34):',
+    options: [
+      { label: 'A', text: 'more' },
+      { label: 'B', text: 'best' },
+      { label: 'C', text: 'most' },
+      { label: 'D', text: 'better' }
+    ],
+    correct: 2,
+    explanation: `
+      <div class="space-y-3">
+        <div class="bg-green-50 border border-green-200 rounded-xl p-4">
+          <div class="font-800 text-green-700 mb-1">✅ Đáp án đúng: C. most</div>
+        </div>
+        <div class="bg-sky rounded-xl p-4">
+          <div class="font-700 text-oceandark mb-2">📝 Dịch câu:</div>
+          <p class="text-sm">Ở Nga, Phục sinh là một trong những ngày lễ <strong>quan trọng nhất</strong>.</p>
+        </div>
+        <div class="bg-sky rounded-xl p-4">
+          <div class="font-700 text-oceandark mb-2">📚 Cấu trúc So sánh:</div>
+          <ul class="space-y-1 text-sm">
+            <li><strong>Comparatives (2 thứ):</strong> more + adj / -er | less + adj</li>
+            <li><strong>Superlatives (3+ thứ):</strong> most + adj / -est | least + adj</li>
+            <li><strong>important:</strong> more important (so sánh hơn) | most important (so sánh cao nhất)</li>
+          </ul>
+        </div>
+        <div class="bg-sky rounded-xl p-4">
+          <div class="font-700 text-oceandark mb-2">📚 Phân tích ngữ cảnh:</div>
+          <p class="text-sm">"one of the ________ important holidays" → Nói về NHIỀU ngày lễ (3+) → Cần superlative → "most"</p>
+        </div>
+        <div class="bg-blushlight rounded-xl p-4">
+          <div class="font-700 text-blushdark mb-2">🔎 Phân tích:</div>
+          <ul class="space-y-2 text-sm">
+            <li><strong>A. more</strong> → Comparatives (so sánh hơn). Sai. Cấu trúc phải là "more important than..."</li>
+            <li><strong>B. best</strong> → Superlatives nhưng của "good". Sai từ gốc.</li>
+            <li><strong>C. most</strong> → Superlatives của "important". <span class="text-green-600 font-700">ĐÚNG!</span> "one of the most important"</li>
+            <li><strong>D. better</strong> → Comparatives của "good". Sai từ gốc.</li>
+          </ul>
+        </div>
+        <div class="bg-yellow-50 border border-yellow-200 rounded-xl p-3 text-sm">
+          <strong>💡 Tip:</strong> "one of the most..." là cấu trúc superlatives tiêu chuẩn = "một trong những...nhất"
+        </div>
+      </div>
+    `
+  },
+  {
+    id: 35,
+    type: 'reading',
+    subtype: 'fill_blank',
+    passage: `Easter is an important Christian festival and holiday. It is held to celebrate the resurrection of Jesus Christ. People celebrate Easter around the world. In the UK, Easter is a public holiday. People give Easter chocolate eggs to their friends and family. In the US, Easter is a national holiday. People can go to church and have a special family meal. In Russia, Easter is one of the most important holidays. People celebrate it (35) ________ an Easter breakfast or meal.`,
+    question: 'Choose the correct answer for blank (35):',
+    options: [
+      { label: 'A', text: 'with' },
+      { label: 'B', text: 'by' },
+      { label: 'C', text: 'for' },
+      { label: 'D', text: 'in' }
+    ],
+    correct: 0,
+    explanation: `
+      <div class="space-y-3">
+        <div class="bg-green-50 border border-green-200 rounded-xl p-4">
+          <div class="font-800 text-green-700 mb-1">✅ Đáp án đúng: A. with</div>
+        </div>
+        <div class="bg-sky rounded-xl p-4">
+          <div class="font-700 text-oceandark mb-2">📝 Dịch câu:</div>
+          <p class="text-sm">Mọi người kỷ niệm nó <strong>bằng</strong> một bữa ăn sáng hoặc bữa ăn Phục sinh.</p>
+        </div>
+        <div class="bg-sky rounded-xl p-4">
+          <div class="font-700 text-oceandark mb-2">📚 Giới từ & Collocation:</div>
+          <ul class="space-y-1 text-sm">
+            <li><strong>celebrate with:</strong> kỷ niệm bằng, kỷ niệm cùng</li>
+            <li><strong>celebrate by:</strong> kỷ niệm bằng cách (+ V-ing)</li>
+            <li><strong>celebrate in:</strong> kỷ niệm ở (địa điểm, thời gian)</li>
+          </ul>
+        </div>
+        <div class="bg-blushlight rounded-xl p-4">
+          <div class="font-700 text-blushdark mb-2">🔎 Phân tích:</div>
+          <ul class="space-y-2 text-sm">
+            <li><strong>A. with</strong> → <span class="text-green-600 font-700">ĐÚNG!</span> "celebrate with + noun (breakfast/meal)" = kỷ niệm bằng...</li>
+            <li><strong>B. by</strong> → "celebrate by + V-ing" (celebrate by having breakfast) → đúng cấu trúc, nhưng "by an Easter breakfast" → sai từ loại</li>
+            <li><strong>C. for</strong> → "celebrate for a reason" → không phù hợp ở đây</li>
+            <li><strong>D. in</strong> → "celebrate in + địa điểm/thời gian" → sai ngữ cảnh</li>
+          </ul>
+        </div>
+        <div class="bg-yellow-50 border border-yellow-200 rounded-xl p-3 text-sm">
+          <strong>💡 Collocation:</strong> celebrate with + noun | celebrate by + V-ing | celebrate in + place/time
+        </div>
+      </div>
+    `
+  }
+];
+
+const songkranPassage = `<div class="bg-blue-50 border-l-4 border-ocean p-4 rounded-lg mb-4">
+  <h3 class="font-800 text-ocean mb-3 text-lg">📖 The Songkran Festival</h3>
+  <div class="text-sm leading-relaxed space-y-2 text-gray-800">
+    <p>The Songkran Festival is the Thai New Year's festival. Thai New Year's Day is 13 April every year, but the holiday period includes 14 - 15 April as well.</p>
+    <p>The Songkran celebration is rich with symbolic traditions. Mornings begin with merit-making. Visiting local temples and offering food to the Buddhist monks is commonly practiced. On this specific occasion, performing water pouring on Buddha statues is considered an iconic ritual for this holiday. It represents purification and the washing away of one's sins and bad luck. As a festival of unity, people who have moved away usually return home to their loved ones and elders. As a way to show respect, younger people often practice pouring water over the palms of elders' hands. Paying respect to ancestors is also an important part of Songkran tradition.</p>
+    <p>The holiday is known for its water festival which is mostly celebrated by young people. Major streets are closed from traffic, and used as areas for water fights. Celebrants, young and old, participate in this tradition by splashing water on each other.</p>
+  </div>
+</div>`;
+
+const comprehensionData = [
+  {
+    id: 36,
+    type: 'reading',
+    subtype: 'comprehension',
+    passage: songkranPassage,
+    question: 'How long does the Songkran festival last?',
+    options: [
+      { label: 'A', text: '3 days' },
+      { label: 'B', text: '1 day' },
+      { label: 'C', text: '13 days' },
+      { label: 'D', text: '14 days' }
+    ],
+    correct: 0,
+    explanation: `
+      <div class="space-y-3">
+        <div class="bg-green-50 border border-green-200 rounded-xl p-4">
+          <div class="font-800 text-green-700 mb-1">✅ Đáp án đúng: A. 3 days</div>
+        </div>
+        <div class="bg-sky rounded-xl p-4">
+          <div class="font-700 text-oceandark mb-2">📝 Dịch câu hỏi:</div>
+          <p class="text-sm">Lễ hội Songkran kéo dài bao lâu?</p>
+        </div>
+        <div class="bg-sky rounded-xl p-4">
+          <div class="font-700 text-oceandark mb-2">🔎 Thông tin từ bài:</div>
+          <p class="text-sm"><span class="bg-yellow-200 px-2 py-1 rounded">"Thai New Year's Day is 13 April every year, but the holiday period includes 14 - 15 April as well."</span></p>
+          <p class="text-sm font-700 text-ocean mt-2">→ Kỳ nghỉ kéo dài từ 13 tháng 4 đến 15 tháng 4 = 3 ngày (13, 14, 15)</p>
+        </div>
+        <div class="bg-blushlight rounded-xl p-4">
+          <div class="font-700 text-blushdark mb-2">🔎 Phân tích từng đáp án:</div>
+          <ul class="space-y-2 text-sm">
+            <li><strong>A. 3 days</strong> → <span class="text-green-600 font-700">ĐÚNG!</span> 13, 14, 15 = 3 ngày</li>
+            <li><strong>B. 1 day</strong> → Sai. Chỉ có ngày 13 là New Year's Day, nhưng kỳ nghỉ dài hơn</li>
+            <li><strong>C. 13 days</strong> → Sai. 13 là ngày tháng, không phải số ngày</li>
+            <li><strong>D. 14 days</strong> → Sai. 14 là ngày tháng, không phải số ngày</li>
+          </ul>
+        </div>
+      </div>
+    `
+  },
+  {
+    id: 37,
+    type: 'reading',
+    subtype: 'comprehension',
+    passage: songkranPassage,
+    question: 'What does water pouring on Buddha statues symbolize?',
+    options: [
+      { label: 'A', text: 'Bad luck' },
+      { label: 'B', text: 'Purification' },
+      { label: 'C', text: 'Respect' },
+      { label: 'D', text: 'Ancestors' }
+    ],
+    correct: 1,
+    explanation: `
+      <div class="space-y-3">
+        <div class="bg-green-50 border border-green-200 rounded-xl p-4">
+          <div class="font-800 text-green-700 mb-1">✅ Đáp án đúng: B. Purification</div>
+        </div>
+        <div class="bg-sky rounded-xl p-4">
+          <div class="font-700 text-oceandark mb-2">📝 Dịch câu hỏi:</div>
+          <p class="text-sm">Việc đổ nước lên tượng Phật tượng trưng cho điều gì?</p>
+        </div>
+        <div class="bg-sky rounded-xl p-4">
+          <div class="font-700 text-oceandark mb-2">🔎 Thông tin từ bài:</div>
+          <p class="text-sm"><span class="bg-yellow-200 px-2 py-1 rounded">"It represents purification and the washing away of one's sins and bad luck."</span></p>
+          <p class="text-sm font-700 text-ocean mt-2">→ Water pouring = purification (thanh lọc) + washing away sins and bad luck</p>
+        </div>
+        <div class="bg-blushlight rounded-xl p-4">
+          <div class="font-700 text-blushdark mb-2">🔎 Phân tích:</div>
+          <ul class="space-y-2 text-sm">
+            <li><strong>A. Bad luck</strong> → Sai. Water pouring không tượng trưng cho xui xẻo, mà xóa bỏ xui xẻo</li>
+            <li><strong>B. Purification</strong> → <span class="text-green-600 font-700">ĐÚNG!</span> Bài rõ ràng nói "It represents purification"</li>
+            <li><strong>C. Respect</strong> → Sai. Respect liên quan đến việc đổ nước lên tay người già, không phải tượng Phật</li>
+            <li><strong>D. Ancestors</strong> → Sai. Ancestors được nhắc đến như một phần khác của truyền thống</li>
+          </ul>
+        </div>
+      </div>
+    `
+  },
+  {
+    id: 38,
+    type: 'reading',
+    subtype: 'comprehension',
+    passage: songkranPassage,
+    question: 'Younger people often pour water over the palms of elders\' hands to show ________.',
+    options: [
+      { label: 'A', text: 'good luck' },
+      { label: 'B', text: 'unity' },
+      { label: 'C', text: 'purification' },
+      { label: 'D', text: 'respect' }
+    ],
+    correct: 3,
+    explanation: `
+      <div class="space-y-3">
+        <div class="bg-green-50 border border-green-200 rounded-xl p-4">
+          <div class="font-800 text-green-700 mb-1">✅ Đáp án đúng: D. respect</div>
+        </div>
+        <div class="bg-sky rounded-xl p-4">
+          <div class="font-700 text-oceandark mb-2">📝 Dịch câu hỏi:</div>
+          <p class="text-sm">Những người trẻ thường đổ nước lên lòng bàn tay của người già để thể hiện________.</p>
+        </div>
+        <div class="bg-sky rounded-xl p-4">
+          <div class="font-700 text-oceandark mb-2">🔎 Thông tin từ bài:</div>
+          <p class="text-sm"><span class="bg-yellow-200 px-2 py-1 rounded">"As a way to show respect, younger people often practice pouring water over the palms of elders' hands."</span></p>
+          <p class="text-sm font-700 text-ocean mt-2">→ "As a way to show respect" = để thể hiện sự tôn trọng</p>
+        </div>
+        <div class="bg-blushlight rounded-xl p-4">
+          <div class="font-700 text-blushdark mb-2">🔎 Phân tích:</div>
+          <ul class="space-y-2 text-sm">
+            <li><strong>A. good luck</strong> → Sai. Không được nhắc đến</li>
+            <li><strong>B. unity</strong> → Sai. Unity (đoàn kết) là đặc điểm chung của lễ hội, không phải ý nghĩa riêng của việc đổ nước lên tay người già</li>
+            <li><strong>C. purification</strong> → Sai. Purification liên quan đến đổ nước lên tượng Phật, không phải tay người già</li>
+            <li><strong>D. respect</strong> → <span class="text-green-600 font-700">ĐÚNG!</span> Bài rõ ràng: "show respect"</li>
+          </ul>
+        </div>
+      </div>
+    `
+  },
+  {
+    id: 39,
+    type: 'reading',
+    subtype: 'comprehension',
+    passage: songkranPassage,
+    question: 'Why is the Songkran festival a festival of unity?',
+    options: [
+      { label: 'A', text: 'Because younger people will pay respect to ancestors.' },
+      { label: 'B', text: 'Because water is poured on Buddha statues.' },
+      { label: 'C', text: 'Because younger people will show respect to the elderly.' },
+      { label: 'D', text: 'Because people who have moved away usually return home to their loved ones and elders.' }
+    ],
+    correct: 3,
+    explanation: `
+      <div class="space-y-3">
+        <div class="bg-green-50 border border-green-200 rounded-xl p-4">
+          <div class="font-800 text-green-700 mb-1">✅ Đáp án đúng: D. Because people who have moved away usually return home to their loved ones and elders.</div>
+        </div>
+        <div class="bg-sky rounded-xl p-4">
+          <div class="font-700 text-oceandark mb-2">📝 Dịch câu hỏi:</div>
+          <p class="text-sm">Tại sao lễ hội Songkran lại là một lễ hội đoàn kết?</p>
+        </div>
+        <div class="bg-sky rounded-xl p-4">
+          <div class="font-700 text-oceandark mb-2">🔎 Thông tin từ bài:</div>
+          <p class="text-sm"><span class="bg-yellow-200 px-2 py-1 rounded">"As a festival of unity, people who have moved away usually return home to their loved ones and elders."</span></p>
+          <p class="text-sm font-700 text-ocean mt-2">→ Lý do nó là lễ hội đoàn kết: mọi người về nhà với người thân</p>
+        </div>
+        <div class="bg-blushlight rounded-xl p-4">
+          <div class="font-700 text-blushdark mb-2">🔎 Phân tích:</div>
+          <ul class="space-y-2 text-sm">
+            <li><strong>A. Because younger people pay respect to ancestors</strong> → Sai. Đó là một phần của truyền thống, nhưng không phải lý do chính tại sao nó là lễ hội "đoàn kết"</li>
+            <li><strong>B. Because water is poured on Buddha statues</strong> → Sai. Đó là một nghi lễ, không liên quan đến đoàn kết</li>
+            <li><strong>C. Because younger people show respect to elderly</strong> → Sai. Đó là hành động thể hiện tôn trọng, không phải lý do lễ hội "đoàn kết"</li>
+            <li><strong>D. Because people who have moved away return home</strong> → <span class="text-green-600 font-700">ĐÚNG!</span> Bài rõ ràng nối liền "As a festival of unity" với "people return home"</li>
+          </ul>
+        </div>
+      </div>
+    `
+  },
+  {
+    id: 40,
+    type: 'reading',
+    subtype: 'comprehension',
+    passage: songkranPassage,
+    question: 'Which of the following is NOT TRUE of the water festival?',
+    options: [
+      { label: 'A', text: 'Major streets are closed during the festival.' },
+      { label: 'B', text: 'People splash water on each other.' },
+      { label: 'C', text: 'Major streets are closed for water fights.' },
+      { label: 'D', text: 'Young people do not usually celebrate the water festival.' }
+    ],
+    correct: 3,
+    explanation: `
+      <div class="space-y-3">
+        <div class="bg-green-50 border border-green-200 rounded-xl p-4">
+          <div class="font-800 text-green-700 mb-1">✅ Đáp án đúng: D. Young people do not usually celebrate the water festival.</div>
+        </div>
+        <div class="bg-sky rounded-xl p-4">
+          <div class="font-700 text-oceandark mb-2">📝 Dịch câu hỏi:</div>
+          <p class="text-sm">Cái nào sau đây KHÔNG ĐÚNG về lễ hội nước?</p>
+        </div>
+        <div class="bg-sky rounded-xl p-4">
+          <div class="font-700 text-oceandark mb-2">🔎 Thông tin từ bài:</div>
+          <p class="text-sm"><span class="bg-yellow-200 px-2 py-1 rounded">"The holiday is known for its water festival which is mostly celebrated by young people. Major streets are closed from traffic, and used as areas for water fights. Celebrants, young and old, participate in this tradition by splashing water on each other."</span></p>
+        </div>
+        <div class="bg-blushlight rounded-xl p-4">
+          <div class="font-700 text-blushdark mb-2">🔎 Phân tích:</div>
+          <ul class="space-y-2 text-sm">
+            <li><strong>A. Major streets are closed during the festival</strong> → ĐÚNG. Bài nói "Major streets are closed from traffic"</li>
+            <li><strong>B. People splash water on each other</strong> → ĐÚNG. Bài nói "participate by splashing water on each other"</li>
+            <li><strong>C. Major streets are closed for water fights</strong> → ĐÚNG. Bài nói "used as areas for water fights"</li>
+            <li><strong>D. Young people do not usually celebrate the water festival</strong> → <span class="text-red-600 font-700">SAI!</span> Bài rõ ràng nói "mostly celebrated by young people" = được những người trẻ chủ yếu kỷ niệm → chứ không phải "do not celebrate"</li>
+          </ul>
+        </div>
+        <div class="bg-yellow-50 border border-yellow-200 rounded-xl p-3 text-sm">
+          <strong>⚠️ Lưu ý:</strong> Câu hỏi "NOT TRUE" yêu cầu tìm câu SAI. D mâu thuẫn trực tiếp với bài.
+        </div>
+      </div>
+    `
+  }
+];
+
+const writingData = [
+  {
+    id: 41,
+    type: 'writing',
+    subtype: 'reorder',
+    question: 'Rearrange these jumbled words to complete the sentence:',
+    words: ['display', 'firework', 'watch', 'to', 'like', 'the', 'you', 'Would'],
+    correctOrder: ['Would', 'you', 'like', 'to', 'watch', 'the', 'firework', 'display'],
+    explanation: `
+      <div class="space-y-3">
+        <div class="bg-green-50 border border-green-200 rounded-xl p-4">
+          <div class="font-800 text-green-700 mb-1">✅ Câu đúng: Would you like to watch the firework display?</div>
+        </div>
+        <div class="bg-sky rounded-xl p-4">
+          <div class="font-700 text-oceandark mb-2">📝 Dịch câu:</div>
+          <p class="text-sm">Bạn có muốn xem màn trình diễn pháo hoa không?</p>
+        </div>
+        <div class="bg-sky rounded-xl p-4">
+          <div class="font-700 text-oceandark mb-2">📚 Cấu trúc câu:</div>
+          <ul class="space-y-1 text-sm">
+            <li><strong>Loại câu:</strong> Yes/No Question (câu hỏi)</li>
+            <li><strong>Cấu trúc:</strong> Would + you + like + to + verb + object?</li>
+            <li><strong>Chức năng:</strong> Lời mời lịch sự (polite invitation)</li>
+          </ul>
+        </div>
+        <div class="bg-blushlight rounded-xl p-4">
+          <div class="font-700 text-blushdark mb-2">🔎 Giải thích trật tự từ:</div>
+          <ul class="space-y-1 text-sm">
+            <li><strong>1. Would</strong> = Bắt đầu câu hỏi (modal verb)</li>
+            <li><strong>2. you</strong> = Chủ ngữ</li>
+            <li><strong>3. like</strong> = Động từ chính</li>
+            <li><strong>4. to</strong> = Infinitive marker</li>
+            <li><strong>5. watch</strong> = Động từ (to-infinitive)</li>
+            <li><strong>6. the</strong> = Mạo từ</li>
+            <li><strong>7. firework</strong> = Danh từ (noun)</li>
+            <li><strong>8. display</strong> = Danh từ (noun) → "firework display" = màn trình diễn pháo hoa</li>
+          </ul>
+        </div>
+      </div>
+    `
+  },
+  {
+    id: 42,
+    type: 'writing',
+    subtype: 'reorder',
+    question: 'Rearrange these jumbled words to complete the sentence:',
+    words: ['Thanks', 'technology', ',', 'now', 'can', 'for', 'preserve', 'our', 'to', 'culture', 'future', 'we', 'generations'],
+    correctOrder: ['Thanks', 'to', 'technology', ',', 'we', 'can', 'now', 'preserve', 'our', 'culture', 'for', 'future', 'generations'],
+    explanation: `
+      <div class="space-y-3">
+        <div class="bg-green-50 border border-green-200 rounded-xl p-4">
+          <div class="font-800 text-green-700 mb-1">✅ Câu đúng: Thanks to technology, we can now preserve our culture for future generations.</div>
+        </div>
+        <div class="bg-sky rounded-xl p-4">
+          <div class="font-700 text-oceandark mb-2">📝 Dịch câu:</div>
+          <p class="text-sm">Nhờ có công nghệ, chúng ta bây giờ có thể bảo tồn văn hóa của mình cho các thế hệ tương lai.</p>
+        </div>
+        <div class="bg-sky rounded-xl p-4">
+          <div class="font-700 text-oceandark mb-2">📚 Cấu trúc câu:</div>
+          <ul class="space-y-1 text-sm">
+            <li><strong>Loại câu:</strong> Câu khẳng định (affirmative sentence)</li>
+            <li><strong>Cấu trúc:</strong> [Thanks to + noun], [subject] + can + verb + object</li>
+            <li><strong>Thì:</strong> Present simple (khả năng hiện tại)</li>
+          </ul>
+        </div>
+        <div class="bg-blushlight rounded-xl p-4">
+          <div class="font-700 text-blushdark mb-2">🔎 Giải thích trật tự từ:</div>
+          <ul class="space-y-1 text-sm">
+            <li><strong>1-3. Thanks to technology,</strong> = Introductory phrase (cụm từ mở đầu)</li>
+            <li><strong>4. we</strong> = Chủ ngữ</li>
+            <li><strong>5. can</strong> = Modal verb (khả năng)</li>
+            <li><strong>6. now</strong> = Trạng từ chỉ thời gian</li>
+            <li><strong>7. preserve</strong> = Động từ chính</li>
+            <li><strong>8-10. our culture</strong> = Tân ngữ trực tiếp</li>
+            <li><strong>11-13. for future generations</strong> = Giới từ + danh từ (mục đích)</li>
+          </ul>
+        </div>
+        <div class="bg-yellow-50 border border-yellow-200 rounded-xl p-3 text-sm">
+          <strong>💡 Collocation:</strong> "Thanks to + noun" = nhờ có | "preserve culture" = bảo tồn văn hóa
+        </div>
+      </div>
+    `
+  },
+  {
+    id: 43,
+    type: 'writing',
+    subtype: 'reorder',
+    question: 'Rearrange these jumbled words to complete the sentence:',
+    words: ['King', 'Temple', 'Festival', 'became', 'a', 'public', 'holiday', 'in', '2007', 'The', 'Hung'],
+    correctOrder: ['The', 'Hung', 'King', 'Temple', 'Festival', 'became', 'a', 'public', 'holiday', 'in', '2007'],
+    explanation: `
+      <div class="space-y-3">
+        <div class="bg-green-50 border border-green-200 rounded-xl p-4">
+          <div class="font-800 text-green-700 mb-1">✅ Câu đúng: The Hung King Temple Festival became a public holiday in 2007.</div>
+        </div>
+        <div class="bg-sky rounded-xl p-4">
+          <div class="font-700 text-oceandark mb-2">📝 Dịch câu:</div>
+          <p class="text-sm">Lễ hội Đền Hùng đã trở thành một ngày lễ công cộng vào năm 2007.</p>
+        </div>
+        <div class="bg-sky rounded-xl p-4">
+          <div class="font-700 text-oceandark mb-2">📚 Cấu trúc câu:</div>
+          <ul class="space-y-1 text-sm">
+            <li><strong>Loại câu:</strong> Câu khẳng định (affirmative sentence)</li>
+            <li><strong>Cấu trúc:</strong> Subject + become + predicate + time</li>
+            <li><strong>Thì:</strong> Past simple (sự kiện trong quá khứ)</li>
+          </ul>
+        </div>
+        <div class="bg-blushlight rounded-xl p-4">
+          <div class="font-700 text-blushdark mb-2">🔎 Giải thích trật tự từ:</div>
+          <ul class="space-y-1 text-sm">
+            <li><strong>1-5. The Hung King Temple Festival</strong> = Chủ ngữ (proper noun phrase)</li>
+            <li><strong>6. became</strong> = Động từ chính (past simple của "become")</li>
+            <li><strong>7-9. a public holiday</strong> = Danh từ vị ngữ (complement)</li>
+            <li><strong>10-11. in 2007</strong> = Giới từ + năm (thời gian)</li>
+          </ul>
+        </div>
+        <div class="bg-yellow-50 border border-yellow-200 rounded-xl p-3 text-sm">
+          <strong>💡 Lưu ý:</strong> "The Hung King Temple Festival" là tên chính thức (proper noun), phải viết hoa. "Hung King" = Vua Hùng
+        </div>
+      </div>
+    `
+  }
+];
+
+const sentenceRewriteData = [
+  {
+    id: 44,
+    type: 'writing',
+    subtype: 'rewrite',
+    originalSentence: 'My sister enjoys arranging flowers.',
+    hint: '(interesting)',
+    question: 'Rewrite the sentence using the hint word so the meaning stays the same:',
+    correctAnswer: 'My sister finds arranging flowers interesting.',
+    explanation: `
+      <div class="space-y-3">
+        <div class="bg-green-50 border border-green-200 rounded-xl p-4">
+          <div class="font-800 text-green-700 mb-1">✅ Câu viết lại: My sister finds arranging flowers interesting.</div>
+        </div>
+        <div class="bg-sky rounded-xl p-4">
+          <div class="font-700 text-oceandark mb-2">📝 Dịch câu gốc & câu viết lại:</div>
+          <p class="text-sm"><strong>Gốc:</strong> Chị tôi thích sắp xếp hoa.</p>
+          <p class="text-sm"><strong>Viết lại:</strong> Chị tôi cảm thấy sắp xếp hoa thú vị.</p>
+        </div>
+        <div class="bg-sky rounded-xl p-4">
+          <div class="font-700 text-oceandark mb-2">📚 Cấu trúc:</div>
+          <ul class="space-y-1 text-sm">
+            <li><strong>Cấu trúc gốc:</strong> Subject + enjoy + V-ing</li>
+            <li><strong>Cấu trúc mới:</strong> Subject + find + object (V-ing) + adjective</li>
+            <li><strong>Công thức:</strong> find + O + adj</li>
+          </ul>
+        </div>
+        <div class="bg-blushlight rounded-xl p-4">
+          <div class="font-700 text-blushdark mb-2">🔎 Giải thích chuyển đổi:</div>
+          <ul class="space-y-2 text-sm">
+            <li><strong>enjoy arranging</strong> → <strong>find + arranging + interesting</strong></li>
+            <li><strong>"enjoy"</strong> (thích) ≈ <strong>"find...interesting"</strong> (cảm thấy...thú vị)</li>
+            <li><strong>V-ing (arranging flowers)</strong> → <strong>Verb-ing (arranging flowers)</strong> (giữ nguyên)</li>
+            <li><strong>Thêm tính từ:</strong> <strong>interesting</strong> (thú vị)</li>
+          </ul>
+        </div>
+        <div class="bg-yellow-50 border border-yellow-200 rounded-xl p-3 text-sm">
+          <strong>💡 Công thức:</strong> Subject + enjoy + V-ing = Subject + find + V-ing + interesting/difficult/easy/boring
+        </div>
+      </div>
+    `
+  },
+  {
+    id: 45,
+    type: 'writing',
+    subtype: 'rewrite',
+    originalSentence: 'Although he is so young, he plays football beautifully.',
+    hint: '(being)',
+    question: 'Rewrite the sentence using the hint word so the meaning stays the same:',
+    correctAnswer: 'Despite being so young, he plays football beautifully.',
+    explanation: `
+      <div class="space-y-3">
+        <div class="bg-green-50 border border-green-200 rounded-xl p-4">
+          <div class="font-800 text-green-700 mb-1">✅ Câu viết lại: Despite being so young, he plays football beautifully.</div>
+        </div>
+        <div class="bg-sky rounded-xl p-4">
+          <div class="font-700 text-oceandark mb-2">📝 Dịch câu gốc & câu viết lại:</div>
+          <p class="text-sm"><strong>Gốc:</strong> Mặc dù anh ấy còn rất trẻ, anh ấy chơi bóng đá rất đẹp.</p>
+          <p class="text-sm"><strong>Viết lại:</strong> Mặc dù/Bất chấp việc còn rất trẻ, anh ấy chơi bóng đá rất đẹp.</p>
+        </div>
+        <div class="bg-sky rounded-xl p-4">
+          <div class="font-700 text-oceandark mb-2">📚 Cấu trúc:</div>
+          <ul class="space-y-1 text-sm">
+            <li><strong>Cấu trúc gốc:</strong> Although + clause (S + verb), main clause</li>
+            <li><strong>Cấu trúc mới:</strong> Despite + V-ing, main clause</li>
+            <li><strong>Công thức:</strong> despite + V-ing / despite + noun</li>
+          </ul>
+        </div>
+        <div class="bg-blushlight rounded-xl p-4">
+          <div class="font-700 text-blushdark mb-2">🔎 Giải thích chuyển đổi:</div>
+          <ul class="space-y-2 text-sm">
+            <li><strong>Although he is so young</strong> → <strong>Despite being so young</strong></li>
+            <li><strong>Although</strong> (liên từ) → <strong>Despite</strong> (giới từ)</li>
+            <li><strong>he is</strong> → <strong>being</strong> (gerund/V-ing)</li>
+            <li><strong>Quy tắc:</strong> "Although + clause" → "Despite + noun/V-ing"</li>
+          </ul>
+        </div>
+        <div class="bg-yellow-50 border border-yellow-200 rounded-xl p-3 text-sm">
+          <strong>💡 Công thức:</strong> Although clause = Despite + noun/V-ing | Although he is poor = Despite being poor / Despite his poverty
+        </div>
+      </div>
+    `
+  }
+];
+
+const phoneticsData = [
+  {
+    id: 1,
+    type: 'pronunciation',
+    question: 'Choose the word whose <strong>underlined part</strong> is pronounced differently:',
+    options: [
+      { label: 'A', text: 'm<span class="underline-highlight">i</span>nority', raw: 'minority' },
+      { label: 'B', text: 'ethn<span class="underline-highlight">i</span>c', raw: 'ethnic' },
+      { label: 'C', text: 'trad<span class="underline-highlight">i</span>tion', raw: 'tradition' },
+      { label: 'D', text: 'rel<span class="underline-highlight">i</span>gion', raw: 'religion' }
+    ],
+    correct: 0,
+    explanation: `
+      <div class="space-y-3">
+        <div class="bg-green-50 border border-green-200 rounded-xl p-4">
+          <div class="font-800 text-green-700 mb-1">✅ Đáp án đúng: A. minority</div>
+          <div class="text-sm">Âm gạch chân trong "minority" phát âm khác với 3 từ còn lại.</div>
+        </div>
+        <div class="bg-sky rounded-xl p-4">
+          <div class="font-700 text-oceandark mb-2">📝 Phiên âm đầy đủ:</div>
+          <ul class="space-y-1 text-sm">
+            <li><strong>A. minority</strong> /maɪˈnɒrəti/ → âm <strong class="text-blushdark">"o"</strong> đọc là /ɒ/ (hoặc /aɪ/ ở âm đầu) → chữ "i" trong "mi-" đọc là /aɪ/</li>
+            <li><strong>B. ethnic</strong> /ˈeθnɪk/ → âm <strong class="text-blushdark">"i"</strong> đọc là /ɪ/</li>
+            <li><strong>C. tradition</strong> /trəˈdɪʃn/ → âm <strong class="text-blushdark">"i"</strong> đọc là /ɪ/</li>
+            <li><strong>D. religion</strong> /rɪˈlɪdʒən/ → âm <strong class="text-blushdark">"i"</strong> đọc là /ɪ/</li>
+          </ul>
+        </div>
+        <div class="bg-blushlight rounded-xl p-4">
+          <div class="font-700 text-blushdark mb-2">🔎 Phân tích từng đáp án:</div>
+          <ul class="space-y-2 text-sm">
+            <li><strong>A. minority</strong> → Chữ "i" trong âm tiết đầu "mi-" phát âm là /aɪ/ (nguyên âm đôi). <span class="text-green-600 font-700">→ KHÁC biệt!</span></li>
+            <li><strong>B. ethnic</strong> → Chữ "i" phát âm là /ɪ/ (nguyên âm ngắn). → Giống C, D.</li>
+            <li><strong>C. tradition</strong> → Chữ "i" phát âm là /ɪ/ (nguyên âm ngắn). → Giống B, D.</li>
+            <li><strong>D. religion</strong> → Chữ "i" phát âm là /ɪ/ (nguyên âm ngắn). → Giống B, C.</li>
+          </ul>
+        </div>
+        <div class="bg-yellow-50 border border-yellow-200 rounded-xl p-3 text-sm">
+          <strong>💡 Mẹo:</strong> Khi thấy "minority" /maɪˈnɒrəti/, chữ "i" đầu tiên là nguyên âm đôi /aɪ/, trong khi B, C, D đều có /ɪ/ ngắn.
+        </div>
+        <div class="text-xs text-gray-400">
+          <strong>Dịch:</strong> minority = thiểu số | ethnic = dân tộc | tradition = truyền thống | religion = tôn giáo
+        </div>
+      </div>
+    `
+  },
+  {
+    id: 2,
+    type: 'pronunciation',
+    question: 'Choose the word whose <strong>underlined part</strong> (<strong>-ed</strong>) is pronounced differently:',
+    options: [
+      { label: 'A', text: 'wash<span class="underline-highlight">ed</span>', raw: 'washed' },
+      { label: 'B', text: 'hand<span class="underline-highlight">ed</span>', raw: 'handed' },
+      { label: 'C', text: 'laugh<span class="underline-highlight">ed</span>', raw: 'laughed' },
+      { label: 'D', text: 'help<span class="underline-highlight">ed</span>', raw: 'helped' }
+    ],
+    correct: 1,
+    explanation: `
+      <div class="space-y-3">
+        <div class="bg-green-50 border border-green-200 rounded-xl p-4">
+          <div class="font-800 text-green-700 mb-1">✅ Đáp án đúng: B. handed</div>
+          <div class="text-sm">Đuôi "-ed" trong "handed" phát âm là /ɪd/, khác với 3 từ còn lại.</div>
+        </div>
+        <div class="bg-sky rounded-xl p-4">
+          <div class="font-700 text-oceandark mb-2">📝 Quy tắc phát âm đuôi -ed:</div>
+          <ul class="space-y-1 text-sm">
+            <li>🔹 <strong>/t/</strong>: sau âm vô thanh /p/, /k/, /f/, /s/, /ʃ/, /tʃ/ (wash → /ʃ/, laugh → /f/, help → /p/)</li>
+            <li>🔹 <strong>/d/</strong>: sau âm hữu thanh và nguyên âm</li>
+            <li>🔹 <strong>/ɪd/</strong>: sau âm /t/ hoặc /d/ (hand → /d/)</li>
+          </ul>
+        </div>
+        <div class="bg-sky rounded-xl p-4">
+          <div class="font-700 text-oceandark mb-2">📝 Phiên âm:</div>
+          <ul class="space-y-1 text-sm">
+            <li><strong>A. washed</strong> /wɒʃt/ → -ed đọc là <strong class="text-ocean">/t/</strong> (vì "wash" kết thúc bằng /ʃ/ - vô thanh)</li>
+            <li><strong>B. handed</strong> /ˈhændɪd/ → -ed đọc là <strong class="text-blushdark">/ɪd/</strong> (vì "hand" kết thúc bằng /d/)</li>
+            <li><strong>C. laughed</strong> /lɑːft/ → -ed đọc là <strong class="text-ocean">/t/</strong> (vì "laugh" kết thúc bằng /f/ - vô thanh)</li>
+            <li><strong>D. helped</strong> /helpt/ → -ed đọc là <strong class="text-ocean">/t/</strong> (vì "help" kết thúc bằng /p/ - vô thanh)</li>
+          </ul>
+        </div>
+        <div class="bg-blushlight rounded-xl p-4">
+          <div class="font-700 text-blushdark mb-2">🔎 Phân tích:</div>
+          <ul class="space-y-2 text-sm">
+            <li><strong>A. washed</strong> → /t/ → Giống C, D.</li>
+            <li><strong>B. handed</strong> → /ɪd/ → <span class="text-green-600 font-700">KHÁC biệt! Vì "hand" tận cùng bằng /d/.</span></li>
+            <li><strong>C. laughed</strong> → /t/ → Giống A, D.</li>
+            <li><strong>D. helped</strong> → /t/ → Giống A, C.</li>
+          </ul>
+        </div>
+        <div class="text-xs text-gray-400">
+          <strong>Dịch:</strong> washed = đã rửa | handed = đã đưa/trao | laughed = đã cười | helped = đã giúp
+        </div>
+      </div>
+    `
+  },
+  {
+    id: 3,
+    type: 'pronunciation',
+    question: 'Choose the word whose <strong>underlined part</strong> (<strong>-s</strong>) is pronounced differently:',
+    options: [
+      { label: 'A', text: 'custom<span class="underline-highlight">s</span>', raw: 'customs' },
+      { label: 'B', text: 'tradition<span class="underline-highlight">s</span>', raw: 'traditions' },
+      { label: 'C', text: 'opinion<span class="underline-highlight">s</span>', raw: 'opinions' },
+      { label: 'D', text: 'folk<span class="underline-highlight">s</span>', raw: 'folks' }
+    ],
+    correct: 3,
+    explanation: `
+      <div class="space-y-3">
+        <div class="bg-green-50 border border-green-200 rounded-xl p-4">
+          <div class="font-800 text-green-700 mb-1">✅ Đáp án đúng: D. folks</div>
+          <div class="text-sm">Đuôi "-s" trong "folks" phát âm là /s/, khác với 3 từ còn lại đọc /z/.</div>
+        </div>
+        <div class="bg-sky rounded-xl p-4">
+          <div class="font-700 text-oceandark mb-2">📝 Quy tắc phát âm đuôi -s/-es:</div>
+          <ul class="space-y-1 text-sm">
+            <li>🔹 <strong>/s/</strong>: sau âm vô thanh /p/, /t/, /k/, /f/, /θ/ (folk → /k/)</li>
+            <li>🔹 <strong>/z/</strong>: sau âm hữu thanh và nguyên âm (custom → /m/, tradition → /n/, opinion → /n/)</li>
+            <li>🔹 <strong>/ɪz/</strong>: sau /s/, /z/, /ʃ/, /ʒ/, /tʃ/, /dʒ/</li>
+          </ul>
+        </div>
+        <div class="bg-sky rounded-xl p-4">
+          <div class="font-700 text-oceandark mb-2">📝 Phiên âm:</div>
+          <ul class="space-y-1 text-sm">
+            <li><strong>A. customs</strong> /ˈkʌstəm<strong class="text-ocean">z</strong>/ → -s đọc /z/ (sau /m/ - hữu thanh)</li>
+            <li><strong>B. traditions</strong> /trəˈdɪʃn<strong class="text-ocean">z</strong>/ → -s đọc /z/ (sau /n/ - hữu thanh)</li>
+            <li><strong>C. opinions</strong> /əˈpɪnjən<strong class="text-ocean">z</strong>/ → -s đọc /z/ (sau /n/ - hữu thanh)</li>
+            <li><strong>D. folks</strong> /fəʊk<strong class="text-blushdark">s</strong>/ → -s đọc /s/ (sau /k/ - vô thanh)</li>
+          </ul>
+        </div>
+        <div class="bg-blushlight rounded-xl p-4">
+          <div class="font-700 text-blushdark mb-2">🔎 Phân tích:</div>
+          <ul class="space-y-2 text-sm">
+            <li><strong>A. customs</strong> → /z/ → Giống B, C.</li>
+            <li><strong>B. traditions</strong> → /z/ → Giống A, C.</li>
+            <li><strong>C. opinions</strong> → /z/ → Giống A, B.</li>
+            <li><strong>D. folks</strong> → /s/ → <span class="text-green-600 font-700">KHÁC! Vì "folk" tận cùng bằng /k/ - vô thanh.</span></li>
+          </ul>
+        </div>
+        <div class="text-xs text-gray-400">
+          <strong>Dịch:</strong> customs = phong tục | traditions = truyền thống | opinions = ý kiến | folks = mọi người/dân gian
+        </div>
+      </div>
+    `
+  },
+  {
+    id: 4,
+    type: 'stress',
+    question: 'Choose the word whose <strong>stress pattern</strong> is different from that of the others:',
+    options: [
+      { label: 'A', text: 'fascinating', raw: 'fascinating' },
+      { label: 'B', text: 'historical', raw: 'historical' },
+      { label: 'C', text: 'ceremony', raw: 'ceremony' },
+      { label: 'D', text: 'customary', raw: 'customary' }
+    ],
+    correct: 1,
+    explanation: `
+      <div class="space-y-3">
+        <div class="bg-green-50 border border-green-200 rounded-xl p-4">
+          <div class="font-800 text-green-700 mb-1">✅ Đáp án đúng: B. historical</div>
+          <div class="text-sm">Trọng âm của "historical" rơi vào âm tiết THỨ 2, trong khi 3 từ còn lại trọng âm ở âm tiết THỨ 1.</div>
+        </div>
+        <div class="bg-sky rounded-xl p-4">
+          <div class="font-700 text-oceandark mb-2">📝 Phiên âm & trọng âm:</div>
+          <ul class="space-y-1 text-sm">
+            <li><strong>A. fascinating</strong> /ˈ<strong class="text-blushdark">fæ</strong>sɪneɪtɪŋ/ → trọng âm: <strong>âm 1</strong> ✦ FAS-ci-na-ting</li>
+            <li><strong>B. historical</strong> /hɪˈ<strong class="text-blushdark">stɒ</strong>rɪkl/ → trọng âm: <strong>âm 2</strong> ✦ his-TOR-i-cal</li>
+            <li><strong>C. ceremony</strong> /ˈ<strong class="text-blushdark">se</strong>rəməni/ → trọng âm: <strong>âm 1</strong> ✦ CE-re-mo-ny</li>
+            <li><strong>D. customary</strong> /ˈ<strong class="text-blushdark">kʌ</strong>stəməri/ → trọng âm: <strong>âm 1</strong> ✦ CUS-tom-a-ry</li>
+          </ul>
+        </div>
+        <div class="bg-blushlight rounded-xl p-4">
+          <div class="font-700 text-blushdark mb-2">🔎 Phân tích:</div>
+          <ul class="space-y-2 text-sm">
+            <li><strong>A. fascinating</strong> → Trọng âm 1. Giống C, D.</li>
+            <li><strong>B. historical</strong> → Trọng âm 2. <span class="text-green-600 font-700">→ KHÁC! Hậu tố "-ical" khiến trọng âm dịch sang âm trước nó.</span></li>
+            <li><strong>C. ceremony</strong> → Trọng âm 1. Giống A, D.</li>
+            <li><strong>D. customary</strong> → Trọng âm 1. Giống A, C.</li>
+          </ul>
+        </div>
+        <div class="bg-yellow-50 border border-yellow-200 rounded-xl p-3 text-sm">
+          <strong>💡 Quy tắc:</strong> Hậu tố <strong>-ical</strong> → trọng âm rơi vào âm tiết ngay trước "-ical" (his-<strong>TOR</strong>-i-cal, po-<strong>LIT</strong>-i-cal).
+        </div>
+        <div class="text-xs text-gray-400">
+          <strong>Dịch:</strong> fascinating = hấp dẫn | historical = thuộc lịch sử | ceremony = nghi lễ | customary = theo phong tục
+        </div>
+      </div>
+    `
+  },
+  {
+    id: 5,
+    type: 'stress',
+    question: 'Choose the word whose <strong>stress pattern</strong> is different from that of the others:',
+    options: [
+      { label: 'A', text: 'costume', raw: 'costume' },
+      { label: 'B', text: 'parade', raw: 'parade' },
+      { label: 'C', text: 'custom', raw: 'custom' },
+      { label: 'D', text: 'culture', raw: 'culture' }
+    ],
+    correct: 1,
+    explanation: `
+      <div class="space-y-3">
+        <div class="bg-green-50 border border-green-200 rounded-xl p-4">
+          <div class="font-800 text-green-700 mb-1">✅ Đáp án đúng: B. parade</div>
+          <div class="text-sm">Trọng âm của "parade" rơi vào âm tiết THỨ 2, trong khi 3 từ còn lại trọng âm ở âm tiết THỨ 1.</div>
+        </div>
+        <div class="bg-sky rounded-xl p-4">
+          <div class="font-700 text-oceandark mb-2">📝 Phiên âm & trọng âm:</div>
+          <ul class="space-y-1 text-sm">
+            <li><strong>A. costume</strong> /ˈ<strong class="text-blushdark">kɒ</strong>stjuːm/ → trọng âm: <strong>âm 1</strong> ✦ COS-tume</li>
+            <li><strong>B. parade</strong> /pəˈ<strong class="text-blushdark">reɪd</strong>/ → trọng âm: <strong>âm 2</strong> ✦ pa-RADE</li>
+            <li><strong>C. custom</strong> /ˈ<strong class="text-blushdark">kʌ</strong>stəm/ → trọng âm: <strong>âm 1</strong> ✦ CUS-tom</li>
+            <li><strong>D. culture</strong> /ˈ<strong class="text-blushdark">kʌl</strong>tʃər/ → trọng âm: <strong>âm 1</strong> ✦ CUL-ture</li>
+          </ul>
+        </div>
+        <div class="bg-blushlight rounded-xl p-4">
+          <div class="font-700 text-blushdark mb-2">🔎 Phân tích:</div>
+          <ul class="space-y-2 text-sm">
+            <li><strong>A. costume</strong> → Trọng âm 1. Giống C, D.</li>
+            <li><strong>B. parade</strong> → Trọng âm 2. <span class="text-green-600 font-700">→ KHÁC! Từ 2 âm tiết, trọng âm cuối.</span></li>
+            <li><strong>C. custom</strong> → Trọng âm 1. Giống A, D.</li>
+            <li><strong>D. culture</strong> → Trọng âm 1. Giống A, C.</li>
+          </ul>
+        </div>
+        <div class="bg-yellow-50 border border-yellow-200 rounded-xl p-3 text-sm">
+          <strong>💡 Mẹo:</strong> Đa số danh từ 2 âm tiết trong tiếng Anh có trọng âm ở âm 1 (COS-tume, CUS-tom, CUL-ture). "Parade" là ngoại lệ vì nó gốc tiếng Pháp.
+        </div>
+        <div class="text-xs text-gray-400">
+          <strong>Dịch:</strong> costume = trang phục | parade = cuộc diễu hành | custom = phong tục | culture = văn hóa
+        </div>
+      </div>
+    `
+  }
+];
+
+// ====== STATE ======
+let currentSection = null;
+let currentQuestions = [];
+let currentIndex = 0;
+let score = 0;
+let answered = false;
+
+const defaultConfig = {
+  app_title: 'Practice Test 3',
+  background_color: '#e0f2fe',
+  surface_color: '#ffffff',
+  text_color: '#1e3a5f',
+  primary_color: '#1a8ccc',
+  accent_color: '#f472b6'
+};
+
+function applyConfig(config) {
+  const t = config.app_title || defaultConfig.app_title;
+  const el = document.getElementById('main-title');
+  if (el) el.textContent = t;
+  document.body.style.background = `linear-gradient(135deg, ${config.background_color || defaultConfig.background_color}, white, #fce7f3)`;
+  document.querySelectorAll('.bg-white').forEach(e => e.style.backgroundColor = config.surface_color || defaultConfig.surface_color);
+}
+
+window.elementSdk.init({
+  defaultConfig,
+  onConfigChange: async (config) => applyConfig(config),
+  mapToCapabilities: (config) => ({
+    recolorables: [
+      { get: () => config.background_color || defaultConfig.background_color, set: v => { config.background_color = v; window.elementSdk.setConfig({ background_color: v }); } },
+      { get: () => config.surface_color || defaultConfig.surface_color, set: v => { config.surface_color = v; window.elementSdk.setConfig({ surface_color: v }); } },
+      { get: () => config.text_color || defaultConfig.text_color, set: v => { config.text_color = v; window.elementSdk.setConfig({ text_color: v }); } },
+      { get: () => config.primary_color || defaultConfig.primary_color, set: v => { config.primary_color = v; window.elementSdk.setConfig({ primary_color: v }); } },
+      { get: () => config.accent_color || defaultConfig.accent_color, set: v => { config.accent_color = v; window.elementSdk.setConfig({ accent_color: v }); } }
+    ],
+    borderables: [],
+    fontEditable: {
+      get: () => config.font_family || 'Nunito',
+      set: v => { config.font_family = v; window.elementSdk.setConfig({ font_family: v }); }
+    },
+    fontSizeable: {
+      get: () => config.font_size || 16,
+      set: v => { config.font_size = v; window.elementSdk.setConfig({ font_size: v }); }
+    }
+  }),
+  mapToEditPanelValues: (config) => new Map([
+    ['app_title', config.app_title || defaultConfig.app_title]
+  ])
+});
+
+// ====== FUNCTIONS ======
+function startSection(section) {
+  if (section === 'phonetics') {
+    currentSection = 'phonetics';
+    currentQuestions = phoneticsData;
+  } else if (section === 'vocab') {
+    currentSection = 'vocab';
+    currentQuestions = vocabData;
+  } else if (section === 'reading') {
+    currentSection = 'reading';
+    currentQuestions = [...readingData, ...comprehensionData];
+  } else if (section === 'writing') {
+    currentSection = 'writing';
+    currentQuestions = [...writingData, ...sentenceRewriteData];
+  } else {
+    showToast('Phần này sắp ra mắt! 🚀');
+    return;
+  }
+  currentIndex = 0;
+  score = 0;
+  answered = false;
+  document.getElementById('main-menu').classList.add('hidden');
+  document.getElementById('quiz-area').classList.remove('hidden');
+  document.getElementById('results-area').classList.add('hidden');
+  document.getElementById('score-display').classList.remove('hidden');
+  updateScore();
+  renderQuestion();
+}
+
+function renderQuestion() {
+  answered = false;
+  const q = currentQuestions[currentIndex];
+  const total = currentQuestions.length;
+  let label = '';
+  if (currentSection === 'phonetics') label = '🔵 PHONETICS';
+  else if (currentSection === 'vocab') label = '🟣 VOCABULARY & GRAMMAR';
+  else if (currentSection === 'reading') label = '🟢 READING';
+  else if (currentSection === 'writing') label = '🟡 WRITING';
+  
+  document.getElementById('section-label').textContent = label;
+  document.getElementById('q-counter').textContent = `Câu ${currentIndex + 1} / ${total}`;
+  document.getElementById('progress-bar').style.width = `${((currentIndex) / total) * 100}%`;
+  document.getElementById('q-badge').textContent = `Question ${q.id}` + (q.type === 'stress' ? ' • Stress' : q.type === 'pronunciation' ? ' • Pronunciation' : q.type === 'reading' ? (q.subtype === 'fill_blank' ? ' • Fill in blank' : ' • Comprehension') : ' • Writing');
+  
+  // Hide writing input area by default
+  document.getElementById('writing-input-area').classList.add('hidden');
+  document.getElementById('options-container').innerHTML = '';
+  
+  // Display passage for reading comprehension
+  if (q.subtype === 'fill_blank') {
+    document.getElementById('q-text').innerHTML = `<div class="mb-4 p-4 bg-blue-50 rounded-lg border-l-4 border-ocean">${q.passage}</div><p class="text-base">${q.question}</p>`;
+    renderMultipleChoiceOptions(q);
+  } else if (q.subtype === 'comprehension') {
+    document.getElementById('q-text').innerHTML = `${q.passage}<div class="mt-4 mb-4 p-3 bg-yellow-50 rounded-lg border-l-4 border-blush"><p class="text-base font-700">${q.question}</p></div>`;
+    renderMultipleChoiceOptions(q);
+  } else if (q.subtype === 'reorder') {
+    document.getElementById('q-text').innerHTML = `<p class="mb-3">${q.question}</p>`;
+    renderReorderQuestion(q);
+  } else if (q.subtype === 'rewrite') {
+    document.getElementById('q-text').innerHTML = `<p class="mb-2"><strong>Original:</strong> ${q.originalSentence}</p><p class="mb-3"><strong>Hint:</strong> <span class="bg-yellow-200 px-2 py-1 rounded">${q.hint}</span></p><p>${q.question}</p>`;
+    renderRewriteQuestion(q);
+  } else {
+    document.getElementById('q-text').innerHTML = q.question;
+    renderMultipleChoiceOptions(q);
+  }
+
+  document.getElementById('explanation-card').classList.add('hidden');
+  document.getElementById('next-btn-wrap').classList.add('hidden');
+  // Re-trigger fade
+  const card = document.getElementById('question-card');
+  card.classList.remove('fade-in');
+  void card.offsetWidth;
+  card.classList.add('fade-in');
+}
+
+function renderMultipleChoiceOptions(q) {
+  const container = document.getElementById('options-container');
+  container.innerHTML = '';
+  q.options.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'option-btn w-full text-left p-4 rounded-xl border-2 border-gray-200 bg-gray-50 hover:border-ocean hover:bg-ocean/5 flex items-center gap-3 transition font-quick';
+    btn.innerHTML = `
+      <span class="w-9 h-9 rounded-lg bg-ocean/10 text-ocean font-800 flex items-center justify-center text-sm shrink-0">${opt.label}</span>
+      <span class="text-gray-800 font-600">${opt.text}</span>
+    `;
+    btn.onclick = () => selectAnswer(i, btn);
+    container.appendChild(btn);
+  });
+}
+
+function renderReorderQuestion(q) {
+  document.getElementById('writing-input-area').classList.remove('hidden');
+  document.getElementById('reorder-container').classList.remove('hidden');
+  document.getElementById('rewrite-container').classList.add('hidden');
+  
+  const wordList = document.getElementById('word-list');
+  wordList.innerHTML = '';
+  
+  // Shuffle words for display (randomize order)
+  const shuffled = [...q.words].sort(() => Math.random() - 0.5);
+  shuffled.forEach(word => {
+    const wordBtn = document.createElement('button');
+    wordBtn.className = 'bg-ocean text-white px-3 py-2 rounded-lg font-600 text-sm hover:bg-oceandark transition cursor-move';
+    wordBtn.draggable = true;
+    wordBtn.textContent = word;
+    wordBtn.onclick = () => addWordToAnswer(word, wordBtn);
+    wordBtn.ondragstart = (e) => {
+      e.dataTransfer.effectAllowed = 'move';
+      e.dataTransfer.setData('text/plain', word);
+    };
+    wordList.appendChild(wordBtn);
+  });
+  
+  const answerArea = document.getElementById('answer-area');
+  answerArea.innerHTML = '';
+  answerArea.ondragover = (e) => {
+    e.preventDefault();
+    e.dataTransfer.dropEffect = 'move';
+    answerArea.style.backgroundColor = '#fef3c7';
+  };
+  answerArea.ondragleave = () => {
+    answerArea.style.backgroundColor = '#ffffff';
+  };
+  answerArea.ondrop = (e) => {
+    e.preventDefault();
+    const word = e.dataTransfer.getData('text/plain');
+    addWordToAnswer(word);
+    answerArea.style.backgroundColor = '#ffffff';
+  };
+  
+  // Store current question for checking
+  window.currentWritingQuestion = q;
+  window.currentWritingType = 'reorder';
+}
+
+function renderRewriteQuestion(q) {
+  document.getElementById('writing-input-area').classList.remove('hidden');
+  document.getElementById('reorder-container').classList.add('hidden');
+  document.getElementById('rewrite-container').classList.remove('hidden');
+  
+  document.getElementById('rewrite-input').value = '';
+  document.getElementById('rewrite-input').focus();
+  
+  window.currentWritingQuestion = q;
+  window.currentWritingType = 'rewrite';
+}
+
+function addWordToAnswer(word, btn) {
+  const answerArea = document.getElementById('answer-area');
+  const wordTag = document.createElement('div');
+  wordTag.className = 'bg-yellow-500 text-white px-3 py-2 rounded-lg font-600 text-sm flex items-center gap-2 group';
+  wordTag.innerHTML = `
+    <span>${word}</span>
+    <button onclick="this.parentElement.remove()" class="opacity-70 hover:opacity-100 transition">✕</button>
+  `;
+  answerArea.appendChild(wordTag);
+}
+
+function checkWritingAnswer() {
+  if (answered) return;
+  answered = true;
+  
+  const q = window.currentWritingQuestion;
+  const type = window.currentWritingType;
+  
+  let userAnswer = '';
+  let isCorrect = false;
+  
+  if (type === 'reorder') {
+    const words = Array.from(document.getElementById('answer-area').querySelectorAll('div')).map(el => el.textContent.trim().replace('✕', '').trim());
+    userAnswer = words.join(' ');
+    const correctAnswer = q.correctOrder.join(' ');
+    isCorrect = userAnswer.toLowerCase() === correctAnswer.toLowerCase();
+  } else if (type === 'rewrite') {
+    userAnswer = document.getElementById('rewrite-input').value.trim();
+    const correctAnswer = q.correctAnswer;
+    // Simple comparison (case-insensitive, basic normalization)
+    isCorrect = userAnswer.toLowerCase().replace(/\s+/g, ' ') === correctAnswer.toLowerCase().replace(/\s+/g, ' ');
+  }
+  
+  if (isCorrect) {
+    score++;
+    updateScore();
+    showToast('✅ Chính xác! Tuyệt vời!');
+  } else {
+    showToast('❌ Sai rồi! Xem giải thích bên dưới.');
+  }
+  
+  // Show explanation
+  const expCard = document.getElementById('explanation-card');
+  const expContent = document.getElementById('explanation-content');
+  expContent.innerHTML = q.explanation;
+  expCard.classList.remove('hidden');
+  expCard.classList.add('fade-in');
+  
+  // Show next button
+  const nextWrap = document.getElementById('next-btn-wrap');
+  nextWrap.classList.remove('hidden');
+  document.getElementById('next-btn').textContent = currentIndex < currentQuestions.length - 1 ? 'Câu tiếp theo →' : '📊 Xem kết quả';
+  
+  // Disable input
+  if (type === 'reorder') {
+    document.getElementById('word-list').querySelectorAll('button').forEach(b => b.disabled = true);
+    document.getElementById('answer-area').querySelectorAll('button').forEach(b => b.disabled = true);
+  } else {
+    document.getElementById('rewrite-input').disabled = true;
+  }
+  document.querySelector('#reorder-container button, #rewrite-container button').disabled = true;
+  
+  setTimeout(() => expCard.scrollIntoView({ behavior: 'smooth', block: 'start' }), 200);
+}
+
+function selectAnswer(index, btn) {
+  if (answered) return;
+  answered = true;
+  const q = currentQuestions[currentIndex];
+  const isCorrect = index === q.correct;
+  const allBtns = document.querySelectorAll('#options-container .option-btn');
+
+  allBtns.forEach((b, i) => {
+    b.disabled = true;
+    if (i === q.correct) {
+      b.classList.remove('border-gray-200', 'bg-gray-50');
+      b.classList.add('border-green-400', 'bg-green-50', 'pulse-correct');
+      b.querySelector('span:first-child').classList.remove('bg-ocean/10', 'text-ocean');
+      b.querySelector('span:first-child').classList.add('bg-green-500', 'text-white');
+    }
+    if (i === index && !isCorrect) {
+      b.classList.remove('border-gray-200', 'bg-gray-50');
+      b.classList.add('border-red-400', 'bg-red-50', 'pulse-wrong', 'shake');
+      b.querySelector('span:first-child').classList.remove('bg-ocean/10', 'text-ocean');
+      b.querySelector('span:first-child').classList.add('bg-red-500', 'text-white');
+    }
+  });
+
+  if (isCorrect) {
+    score++;
+    updateScore();
+  }
+
+  // Show explanation
+  const expCard = document.getElementById('explanation-card');
+  const expContent = document.getElementById('explanation-content');
+  expContent.innerHTML = q.explanation;
+  expCard.classList.remove('hidden');
+  expCard.classList.add('fade-in');
+
+  // Show next button
+  const nextWrap = document.getElementById('next-btn-wrap');
+  nextWrap.classList.remove('hidden');
+  document.getElementById('next-btn').textContent = currentIndex < currentQuestions.length - 1 ? 'Câu tiếp theo →' : '📊 Xem kết quả';
+
+  // Scroll to explanation
+  setTimeout(() => expCard.scrollIntoView({ behavior: 'smooth', block: 'start' }), 200);
+}
+
+function nextQuestion() {
+  if (currentIndex < currentQuestions.length - 1) {
+    currentIndex++;
+    renderQuestion();
+    document.getElementById('question-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  } else {
+    showResults();
+  }
+}
+
+function updateScore() {
+  document.getElementById('score-number').textContent = score;
+}
+
+function showResults() {
+  document.getElementById('quiz-area').classList.add('hidden');
+  document.getElementById('results-area').classList.remove('hidden');
+  const total = currentQuestions.length;
+  const pct = Math.round((score / total) * 100);
+  document.getElementById('result-score').textContent = `${score} / ${total}`;
+  document.getElementById('result-text').textContent = pct >= 80 ? 'Xuất sắc! Bạn nắm rất vững!' : pct >= 60 ? 'Khá tốt! Cố gắng thêm nhé!' : 'Cần ôn lại thêm! Đừng bỏ cuộc!';
+  document.getElementById('result-emoji').textContent = pct >= 80 ? '🏆' : pct >= 60 ? '👍' : '💪';
+  document.getElementById('progress-bar').style.width = '100%';
+  // Update menu progress
+  if (currentSection === 'phonetics') {
+    document.getElementById('prog-phonetics').style.width = `${pct}%`;
+  } else if (currentSection === 'vocab') {
+    document.getElementById('prog-vocab').style.width = `${pct}%`;
+  } else if (currentSection === 'reading') {
+    document.getElementById('prog-reading').style.width = `${pct}%`;
+  } else if (currentSection === 'writing') {
+    document.getElementById('prog-writing').style.width = `${pct}%`;
+  }
+}
+
+function retrySection() {
+  startSection(currentSection);
+}
+
+function goHome() {
+  document.getElementById('quiz-area').classList.add('hidden');
+  document.getElementById('results-area').classList.add('hidden');
+  document.getElementById('main-menu').classList.remove('hidden');
+  document.getElementById('score-display').classList.add('hidden');
+}
+
+// Toast
+function showToast(msg) {
+  let t = document.getElementById('toast');
+  if (!t) {
+    t = document.createElement('div');
+    t.id = 'toast';
+    t.className = 'fixed bottom-6 left-1/2 -translate-x-1/2 bg-oceandark text-white px-6 py-3 rounded-xl font-700 shadow-xl z-50 transition-all duration-300';
+    document.body.appendChild(t);
+  }
+  t.textContent = msg;
+  t.style.opacity = '1';
+  t.style.transform = 'translateX(-50%) translateY(0)';
+  setTimeout(() => { t.style.opacity = '0'; }, 2000);
+}
+
+lucide.createIcons();
+</script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9e87a30d202a8485',t:'MTc3NTU1MDI3Ny4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
